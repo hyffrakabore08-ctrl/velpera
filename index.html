@@ -1,486 +1,884 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hammer — Création de Sites Web & Apps Mobile au Burkina Faso</title>
-    <meta name="description" content="Sites vitrines à partir de 35 000 FCFA. Applications Android à partir de 150 000 FCFA. Livraison 48h. Ouagadougou & Bobo-Dioulasso.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-                    colors: {
-                        brand: { 50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81' },
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html{scroll-behavior:smooth}
-        body{overflow-x:hidden}
-        .hero-bg{background:linear-gradient(160deg,#0c0f1d 0%,#1a1145 40%,#0e1a3a 70%,#0c0f1d 100%)}
-        .hero-grid{background-image:radial-gradient(circle at 1px 1px,rgba(99,102,241,0.06) 1px,transparent 0);background-size:40px 40px}
-        .card-lift{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
-        .card-lift:hover{transform:translateY(-8px);box-shadow:0 25px 50px -12px rgba(0,0,0,.18)}
-        .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
-        .reveal.active{opacity:1;transform:translateY(0)}
-        .glow-green{box-shadow:0 0 30px rgba(34,197,94,.35)}
-        .glow-brand{box-shadow:0 0 30px rgba(99,102,241,.25)}
-        .marquee-track{animation:scroll 28s linear infinite}
-        @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-        .wa-btn{position:fixed;bottom:24px;right:24px;z-index:999;width:62px;height:62px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:transform .25s}
-        .wa-btn:hover{transform:scale(1.12)}
-        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-        .float-anim{animation:float 5s ease-in-out infinite}
-        .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
-        .hammer-text{font-family:'Inter',system-ui,sans-serif;font-weight:900;letter-spacing:-.03em}
-        .logo-mark{display:inline-flex;align-items:center;gap:.5rem}
-        .logo-mark svg{width:36px;height:36px}
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velpera — Création de sites web & applications à Ouagadougou</title>
+<meta name="description" content="Velpera conçoit des sites vitrines, boutiques en ligne et applications sur mesure pour les commerces du Burkina Faso. À partir de 75 000 FCFA, livrés en 7 jours, pensés pour le mobile et WhatsApp.">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:title" content="Velpera — Des sites qui travaillent pour vous">
+<meta property="og:description" content="Sites vitrines, boutiques en ligne et applications sur mesure à Ouagadougou. À partir de 75 000 FCFA. Livraison en 7 jours.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0C0E; --ink-2:#131418; --ink-3:#1B1D22;
+  --paper:#F5F2EA; --paper-2:#EAE5D8; --paper-3:#DDD6C5;
+  --gold:#F2B705; --gold-2:#FFCB2E; --green:#1F8A5B; --green-2:#25D366;
+  --text:#15161A; --muted:#6E6A60; --muted-d:#9AA0A6;
+  --line:rgba(255,255,255,.10); --line-d:rgba(11,12,14,.10);
+  --r:18px; --r-sm:12px; --maxw:1140px;
+  --font-h:'Sora','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --font-b:'Inter','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--font-b);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--font-h);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+p{margin:0}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px;z-index:999;font-weight:600}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;line-height:1;padding:15px 22px;border-radius:999px;border:1px solid transparent;transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-ghost{border-color:rgba(255,255,255,.22);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:#1d1f25}
+.btn-wa{background:var(--green-2);color:#062b16}
+.btn-wa:hover{background:#3ee07c}
+.btn-sm{padding:11px 18px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(11,12,14,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:28px;height:76px}
+.brand img{height:44px;width:auto}
+.nav{display:flex;gap:28px;margin-left:auto;font-size:14.5px;font-weight:500;color:#CFCBC0}
+.nav a{padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav a:hover{color:var(--gold);border-color:var(--gold)}
+.header-cta{margin-left:4px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;background:transparent;border:1px solid var(--line);border-radius:12px;padding:0;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--paper);transition:transform .25s,opacity .25s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:29px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:960px){
+  .nav{position:absolute;left:0;right:0;top:76px;flex-direction:column;gap:0;background:var(--ink-2);border-bottom:1px solid var(--line);padding:8px 24px 20px;display:none}
+  .nav.open{display:flex}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .burger{display:block}
+  .header-cta{margin-left:0}
+  .header-inner{gap:14px}
+}
+@media (max-width:520px){.header-cta{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:84px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 420px at 85% 8%,rgba(242,183,5,.16),transparent 62%),
+  radial-gradient(600px 420px at 8% 92%,rgba(31,138,91,.14),transparent 60%);
+  pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--gold)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.09em;background:var(--gold);opacity:.35;border-radius:2px}
+.lead{margin-top:24px;font-size:clamp(16.5px,1.5vw,18.5px);color:#C9C5BA;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;padding:0;list-style:none;font-size:14px;color:#B9B5AA}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:16px;height:16px;color:var(--gold);flex:none}
+
+/* Browser mock */
+.mock-wrap{position:relative}
+.mock{background:#15171c;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:10px;box-shadow:0 50px 90px -40px rgba(0,0,0,.9)}
+.mock-bar{display:flex;align-items:center;gap:6px;padding:6px 6px 12px}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:#2c2f37}
+.mock-url{flex:1;margin-left:10px;display:flex;align-items:center;gap:7px;background:#0b0c0e;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:6px 11px;font-size:11.5px;color:#A7ADB5;letter-spacing:.01em}
+.mock-url svg{width:11px;height:11px;color:var(--green-2);flex:none}
+.mock-body{border-radius:13px;overflow:hidden;background:var(--paper);color:var(--text)}
+.mock-hero{position:relative;height:212px;background:linear-gradient(180deg,#F6D9A8 0%,#F0B36A 55%,#E08A45 100%);overflow:hidden}
+.mock-hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.mock-hero-txt{position:absolute;left:22px;bottom:18px;z-index:2}
+.mock-kicker{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7A3E12;margin-bottom:4px}
+.mock-hero-txt strong{display:block;font-family:var(--font-h);font-weight:800;font-size:26px;letter-spacing:-.02em;color:#2A1506;line-height:1.05}
+.mock-pill{display:inline-block;margin-top:8px;background:#2A1506;color:#F6D9A8;font-size:10.5px;font-weight:600;padding:5px 11px;border-radius:999px}
+.mock-rows{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px}
+.mock-card{background:#fff;border:1px solid var(--line-d);border-radius:9px;padding:9px 10px}
+.mock-card b{display:block;font-size:11.5px;font-weight:700;color:var(--text)}
+.mock-card span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.mock-card i{display:block;width:26px;height:4px;border-radius:2px;background:var(--gold);margin-bottom:7px}
+.float-badge{position:absolute;background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:11px 15px;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;box-shadow:0 24px 50px -20px rgba(0,0,0,.8)}
+.float-badge small{display:block;font-size:10.5px;font-weight:500;color:var(--muted-d)}
+.float-badge .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.fb-1{top:-18px;right:-14px;transform:rotate(2deg)}
+.fb-1 .ic{background:rgba(242,183,5,.16);color:var(--gold)}
+.fb-2{bottom:-22px;left:-18px;transform:rotate(-2deg)}
+.fb-2 .ic{background:rgba(37,211,102,.16);color:var(--green-2)}
+.fb-1 .ic svg,.fb-2 .ic svg{width:17px;height:17px}
+@media (max-width:960px){
+  .hero{padding:56px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:64px}
+  .mock-wrap{max-width:560px}
+  .fb-1{right:0}
+  .fb-2{left:0}
+}
+
+/* ---------- Marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink-2);overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 36s linear infinite}
+.marquee span{display:flex;align-items:center;gap:26px;padding:0 26px;font-family:var(--font-h);font-weight:600;font-size:15px;letter-spacing:.02em;color:#A9A598;white-space:nowrap}
+.marquee span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* ---------- Sections ---------- */
+.section{padding:96px 0;position:relative}
+.section-alt{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:720px;margin-bottom:52px}
+.sec-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.sec-head h2{font-size:clamp(30px,3.8vw,46px);letter-spacing:-.03em}
+.sec-head p{margin-top:18px;color:#B9B5AA;font-size:17px;max-width:620px}
+@media (max-width:640px){.section{padding:68px 0}.sec-head{margin-bottom:36px}}
+
+/* ---------- Offres ---------- */
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px 26px;display:flex;flex-direction:column;position:relative;transition:transform .25s ease,border-color .25s ease}
+.offer:hover{transform:translateY(-4px);border-color:rgba(242,183,5,.45)}
+.offer.hot{background:linear-gradient(180deg,#1c1a12,#141519 70%);border-color:rgba(242,183,5,.55)}
+.offer-flag{position:absolute;top:-12px;left:26px;background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.offer h3{font-size:20px;letter-spacing:-.01em}
+.offer .desc{color:#A9A598;font-size:14px;margin-top:8px;min-height:44px}
+.offer .price{font-family:var(--font-h);font-weight:800;font-size:34px;letter-spacing:-.03em;margin:18px 0 4px;line-height:1}
+.offer .price small{font-family:var(--font-b);font-weight:500;font-size:13px;color:#9C988C;letter-spacing:0;margin-left:6px}
+.offer .price-note{font-size:12.5px;color:#8E8A80;min-height:18px}
+.offer ul{list-style:none;padding:0;margin:20px 0 26px;display:flex;flex-direction:column;gap:9px;font-size:14px;color:#D5D1C6;flex:1}
+.offer li{display:flex;gap:9px;align-items:flex-start}
+.offer li svg{width:15px;height:15px;color:var(--gold);flex:none;margin-top:4px}
+.offer .btn{width:100%}
+.offers-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.extra{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--r-sm);padding:18px}
+.extra .ic{width:38px;height:38px;border-radius:10px;background:rgba(242,183,5,.13);color:var(--gold);display:grid;place-items:center;flex:none}
+.extra .ic svg{width:19px;height:19px}
+.extra b{display:block;font-size:14.5px;font-weight:600}
+.extra span{display:block;font-size:13px;color:#9C988C;margin-top:2px}
+@media (max-width:960px){.offers{grid-template-columns:1fr 1fr}.offers-extra{grid-template-columns:1fr}}
+@media (max-width:640px){.offers{grid-template-columns:1fr}}
+
+/* ---------- Sous-domaine ---------- */
+.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px}
+.sub-card{background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.sub-card.free{border-color:rgba(242,183,5,.5);background:linear-gradient(180deg,#1a1811,#0f1013)}
+.sub-card h3{font-size:21px;display:flex;align-items:center;gap:10px}
+.sub-card h3 .tagp{font-family:var(--font-b);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:5px 10px;border-radius:999px}
+.sub-card h3 .tagp.dark{background:rgba(255,255,255,.1);color:#CFCBC0}
+.urlbar{display:flex;align-items:center;gap:9px;background:#07080a;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;margin:20px 0 16px;font-size:14px;color:#DAD6CB;overflow:hidden}
+.urlbar svg{width:14px;height:14px;color:var(--green-2);flex:none}
+.urlbar b{color:var(--gold);font-weight:600}
+.sub-card p{color:#B0ACA1;font-size:14.5px}
+.sub-card .price-line{font-family:var(--font-h);font-weight:800;font-size:30px;letter-spacing:-.02em;margin-top:18px}
+.sub-card .price-line small{font-family:var(--font-b);font-size:13px;font-weight:500;color:#9C988C;letter-spacing:0}
+.sub-title{font-family:var(--font-h);font-weight:700;font-size:19px;letter-spacing:-.01em;margin:38px 0 16px}
+.sub-note{display:flex;gap:12px;align-items:flex-start;color:#A9A598;font-size:14px;max-width:820px}
+.sub-note svg{width:18px;height:18px;color:var(--gold);flex:none;margin-top:3px}
+@media (max-width:820px){.sub-grid{grid-template-columns:1fr}}
+
+/* ---------- Réalisations ---------- */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease}
+.work:hover{transform:translateY(-5px);border-color:rgba(242,183,5,.45)}
+.work-thumb{height:186px;position:relative;overflow:hidden}
+.work-thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.work-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.work-tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.work h3{font-size:21px}
+.work p{color:#A9A598;font-size:14px;margin:10px 0 20px;flex:1}
+.work-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--paper)}
+.work-link svg{width:15px;height:15px;transition:transform .2s}
+.work:hover .work-link{color:var(--gold)}
+.work:hover .work-link svg{transform:translateX(4px)}
+.works-note{margin-top:22px;font-size:13px;color:#8E8A80;display:flex;gap:9px;align-items:flex-start}
+.works-note svg{width:15px;height:15px;color:var(--gold);flex:none;margin-top:3px}
+@media (max-width:900px){.works{grid-template-columns:1fr;max-width:480px}}
+
+/* ---------- Processus ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
+.step .num{font-family:var(--font-h);font-weight:800;font-size:15px;color:var(--gold);letter-spacing:.08em;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.step .num::after{content:"";flex:1;height:1px;background:var(--line)}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{font-size:14px;color:#A9A598}
+@media (max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.steps{grid-template-columns:1fr}}
+
+/* ---------- Pourquoi ---------- */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why-item{padding:26px 24px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.why-item .ic{width:40px;height:40px;border-radius:11px;background:rgba(242,183,5,.13);color:var(--gold);display:grid;place-items:center;margin-bottom:16px}
+.why-item .ic svg{width:20px;height:20px}
+.why-item h3{font-size:17px;margin-bottom:8px}
+.why-item p{font-size:13.5px;color:#A9A598}
+@media (max-width:960px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.why{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0;font-family:var(--font-h);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .plus{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);transition:transform .25s ease,background .25s ease}
+.faq summary .plus svg{width:12px;height:12px}
+.faq details[open] summary .plus{transform:rotate(45deg);background:rgba(242,183,5,.14);border-color:rgba(242,183,5,.4)}
+.faq details p{padding:0 0 22px;color:#B0ACA1;font-size:15px;max-width:720px}
+.faq details p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
+.contact-info h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em}
+.contact-info p{margin-top:18px;color:#B9B5AA;font-size:16.5px;max-width:480px}
+.contact-lines{margin-top:30px;display:flex;flex-direction:column;gap:12px}
+.cline{display:flex;align-items:center;gap:13px;font-size:15px;color:#E4E0D5}
+.cline .ic{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);flex:none}
+.cline .ic svg{width:18px;height:18px}
+.cline small{display:block;font-size:11.5px;color:#8E8A80;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.form-card{background:var(--ink-2);border:1px solid var(--line);border-radius:22px;padding:30px}
+.form-card h3{font-size:20px;margin-bottom:6px}
+.form-card .hint{font-size:13px;color:#8E8A80;margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:#B9B5AA;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:#0B0C0E;border:1px solid rgba(255,255,255,.12);border-radius:11px;color:var(--paper);font:inherit;font-size:15px;padding:13px 14px;transition:border-color .2s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F2B705' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-note{font-size:12px;color:#8E8A80;margin-top:12px;line-height:1.5}
+@media (max-width:900px){.contact{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.foot-brand img{height:46px;width:auto;margin-bottom:16px}
+.foot-brand p{color:#8E8A80;font-size:14px;max-width:300px}
+.foot-col h4{font-family:var(--font-b);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8E8A80;margin-bottom:16px}
+.foot-col a,.foot-col span{display:block;font-size:14px;color:#C4C0B5;padding:5px 0}
+.foot-col a:hover{color:var(--gold)}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:#6F6B61}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
+/* ---------- WhatsApp float ---------- */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:58px;height:58px;border-radius:50%;background:var(--green-2);display:grid;place-items:center;box-shadow:0 14px 34px rgba(37,211,102,.38);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;color:#fff}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
 </head>
-<body class="bg-white text-gray-800 font-sans antialiased">
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
 
-<!-- WHATSAPP -->
-<a href="https://api.whatsapp.com/send?phone=22601723108&text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services%20Hammer." target="_blank" class="wa-btn" aria-label="WhatsApp">
-    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</a>
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Velpera — accueil">
+      <img src="assets/lockup-blanc.png" alt="Velpera" width="160" height="49">
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#offres">Offres</a>
+      <a href="#sous-domaine">Sous-domaine</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#processus">Processus</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-gold btn-sm header-cta" href="https://wa.me/22646872400?text=Bonjour%20Velpera%2C%20je%20souhaite%20un%20devis%20pour%20un%20site%20web." target="_blank" rel="noopener">WhatsApp</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
 
-<!-- NAV -->
-<nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-gray-100/80">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="#" class="logo-mark">
-            <svg viewBox="0 0 120 120" width="36" height="36"><rect width="120" height="120" rx="28" fill="url(#navBg)"/><defs><linearGradient id="navBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect x="30" y="52" width="12" height="42" rx="4" fill="rgba(255,255,255,0.9)" transform="rotate(-30, 36, 73)"/><rect x="48" y="32" width="36" height="14" rx="4" fill="white" transform="rotate(-30, 66, 39)"/><circle cx="78" cy="28" r="3" fill="#facc15" opacity="0.9"/><circle cx="84" cy="22" r="2" fill="#facc15" opacity="0.6"/><circle cx="82" cy="32" r="1.5" fill="#facc15" opacity="0.4"/></svg>
-            <span class="hammer-text text-xl text-gray-900">Hammer<span class="text-brand-500">.</span></span>
-        </a>
-        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
-            <a href="#services" class="hover:text-brand-600 transition">Services</a>
-            <a href="#tarifs" class="hover:text-brand-600 transition">Tarifs</a>
-            <a href="#realisations" class="hover:text-brand-600 transition">Réalisations</a>
-            <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
-            <a href="#contact" class="bg-brand-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-brand-700 transition text-sm">Demander un devis →</a>
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Studio web · Ouagadougou</span>
+        <h1>Des sites qui <em>travaillent</em> pour vous.</h1>
+        <p class="lead">Velpera conçoit des sites vitrines, boutiques en ligne et applications sur mesure pour les commerces burkinabè. Rapides, pensés pour le mobile et WhatsApp, livrés en 7 jours.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#contact">Demander un devis gratuit
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#realisations">Voir les maquettes</a>
         </div>
-        <button id="menu-btn" class="md:hidden text-gray-700 p-2">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <ul class="trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>À partir de 75 000 FCFA</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Livraison en 7 jours</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Orange Money · Moov Money</li>
+        </ul>
+      </div>
+
+      <div class="mock-wrap" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-bar"><i></i><i></i><i></i>
+            <span class="mock-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>residence-sya.velpera.bf</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-hero">
+              <svg class="scene" viewBox="0 0 520 212" preserveAspectRatio="xMidYMax slice">
+                <circle cx="408" cy="62" r="34" fill="#FFE3A6" opacity=".9"/>
+                <path d="M0 212V150c40-8 74-30 96-62 8 36 34 56 70 58 40 2 70-18 88-54 12 30 38 48 76 52 44 4 76-14 98-44 18 22 44 34 92 40v72z" fill="#B85A24" opacity=".55"/>
+                <g fill="#7A3E12">
+                  <path d="M92 212v-70a26 26 0 0152 0v70z"/><path d="M170 212v-52a22 22 0 0144 0v52z"/><path d="M290 212v-78a28 28 0 0156 0v78z"/><path d="M376 212v-48a20 20 0 0140 0v48z"/>
+                </g>
+                <g fill="#F6D9A8"><path d="M104 212v-58a14 14 0 0128 0v58z"/><path d="M181 212v-42a11 11 0 0122 0v42z"/><path d="M302 212v-66a16 16 0 0132 0v66z"/><path d="M386 212v-38a10 10 0 0120 0v38z"/></g>
+                <g stroke="#5C2E0C" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M236 212v-64M236 148l-16-14M236 148l16-14M236 160l-22-4M236 160l22-4"/></g>
+              </svg>
+              <div class="mock-hero-txt">
+                <div class="mock-kicker">Résidence · Ouaga 2000</div>
+                <strong>Résidence Sya</strong>
+                <span class="mock-pill">Réserver sur WhatsApp</span>
+              </div>
+            </div>
+            <div class="mock-rows">
+              <div class="mock-card"><i></i><b>Chambre Standard</b><span>18 000 FCFA / nuit</span></div>
+              <div class="mock-card"><i></i><b>Chambre Confort</b><span>25 000 FCFA / nuit</span></div>
+              <div class="mock-card"><i></i><b>Appartement</b><span>45 000 FCFA / nuit</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-badge fb-1">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <span>Livré en 7 jours<small>à compter de l'acompte</small></span>
+        </div>
+        <div class="float-badge fb-2">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4zm-3 4.3c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.2-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.7-1.8c-.2-.4-.4-.4-.6-.4h-.2z"/></svg></span>
+          <span>Commande WhatsApp<small>reçue à l'instant</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Hôtels &amp; résidences</span><span>Restaurants &amp; maquis</span><span>Boutiques</span><span>Écoles privées</span><span>Cliniques &amp; cabinets</span><span>Immobilier</span><span>Artisans</span><span>ONG &amp; associations</span>
+      <span>Hôtels &amp; résidences</span><span>Restaurants &amp; maquis</span><span>Boutiques</span><span>Écoles privées</span><span>Cliniques &amp; cabinets</span><span>Immobilier</span><span>Artisans</span><span>ONG &amp; associations</span>
+    </div>
+  </div>
+
+  <!-- OFFRES -->
+  <section class="section" id="offres">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Offres &amp; tarifs</span>
+        <h2>Des prix clairs, affichés d'avance.</h2>
+        <p>Pas de devis surprise. Choisissez une formule, on l'adapte à votre commerce. Acompte de 50 % à la commande, solde à la mise en ligne.</p>
+      </div>
+
+      <div class="offers">
+        <article class="offer reveal">
+          <h3>Vitrine Essentiel</h3>
+          <p class="desc">Une page complète pour présenter votre commerce et recevoir vos premiers messages.</p>
+          <div class="price">75 000<small>FCFA</small></div>
+          <div class="price-note">Paiement en 2 fois possible</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Page unique : accueil, services, galerie, contact</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Design mobile-first, léger pour la 3G</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bouton WhatsApp et carte Google Maps</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Mise en ligne + 1 h de formation</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-offer="Vitrine Essentiel">Choisir Essentiel</a>
+        </article>
+
+        <article class="offer reveal">
+          <h3>Vitrine Pro</h3>
+          <p class="desc">Un site complet en plusieurs pages pour inspirer confiance et être trouvé sur Google.</p>
+          <div class="price">150 000<small>FCFA</small></div>
+          <div class="price-note">Le choix des commerces établis</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>3 à 5 pages : Accueil, Services, À propos, Galerie, Contact</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Optimisation de base pour Google (titre, description, vitesse)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Formulaire de contact fonctionnel</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>2 séries de retours incluses</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-offer="Vitrine Pro">Choisir Pro</a>
+        </article>
+
+        <article class="offer hot reveal">
+          <span class="offer-flag">Le plus choisi</span>
+          <h3>Pack Présence Locale</h3>
+          <p class="desc">Votre site, votre fiche Google et WhatsApp Business, configurés ensemble.</p>
+          <div class="price">250 000<small>FCFA</small></div>
+          <div class="price-note">Tout pour être trouvé et contacté</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tout le contenu de Vitrine Pro</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Création de votre fiche Google Business</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Configuration de WhatsApp Business</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>1 h de formation à la prise en main</li>
+          </ul>
+          <a class="btn btn-gold" href="#contact" data-offer="Pack Présence Locale">Choisir le Pack</a>
+        </article>
+
+        <article class="offer reveal">
+          <h3>Réservation / Commande</h3>
+          <p class="desc">Vos clients réservent une chambre, une table ou un créneau, et vous recevez tout sur WhatsApp.</p>
+          <div class="price">350 000<small>FCFA</small></div>
+          <div class="price-note">Hôtels, résidences, restaurants, cabinets</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tout le Pack Présence Locale</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Module de réservation avec calcul du séjour</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Récapitulatif envoyé sur votre WhatsApp</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Formation à la gestion des demandes</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-offer="Réservation / Commande">Choisir Réservation</a>
+        </article>
+
+        <article class="offer reveal">
+          <h3>Boutique en ligne</h3>
+          <p class="desc">Votre catalogue, votre panier, vos commandes sur WhatsApp et le Mobile Money.</p>
+          <div class="price">500 000<small>FCFA</small></div>
+          <div class="price-note">Pour vendre au-delà de votre quartier</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Catalogue produits avec photos, prix et catégories</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Panier et commande envoyée sur WhatsApp</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Paiement Orange Money / Moov Money ou à la livraison</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Gestion simple des produits</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-offer="Boutique en ligne">Choisir Boutique</a>
+        </article>
+
+        <article class="offer reveal">
+          <h3>Application sur mesure</h3>
+          <p class="desc">Un outil qui répond à un besoin précis : gestion, prise de rendez-vous, espace client.</p>
+          <div class="price">dès 750 000<small>FCFA</small></div>
+          <div class="price-note">Devis sur cahier des charges</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Atelier de cadrage avec vous</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Développement par lots validés ensemble</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Hébergement, sauvegardes et documentation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Formation de vos équipes</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-offer="Application sur mesure">En parler</a>
+        </article>
+      </div>
+
+      <div class="offers-extra reveal">
+        <div class="extra">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
+          <div><b>Maintenance — 10 000 / 15 000 / 20 000 FCFA par mois</b><span>Sauvegardes, mises à jour, modifications de contenu, support.</span></div>
+        </div>
+        <div class="extra">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg></span>
+          <div><b>Domaine + hébergement — 20 000 FCFA par an</b><span>Ou sous-domaine gratuit : votrecommerce.velpera.bf, .github.io ou .vercel.app</span></div>
+        </div>
+        <div class="extra">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <div><b>50 % à la commande, 50 % à la livraison</b><span>Orange Money, Moov Money, espèces ou virement.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOUS-DOMAINE -->
+  <section class="section section-alt" id="sous-domaine">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Sans nom de domaine ?</span>
+        <h2>Un sous-domaine gratuit pour démarrer.</h2>
+        <p>Pas besoin d'acheter un nom de domaine pour être en ligne. Un sous-domaine est une adresse gratuite qui se termine par le domaine d'un hébergeur : votre site est accessible tout de suite, sans frais ni renouvellement. Le jour où vous voulez votre propre adresse (.com), on migre sans rien casser.</p>
+      </div>
+
+      <div class="sub-grid">
+        <div class="sub-card free reveal">
+          <h3>Sous-domaine Velpera <span class="tagp">Offert</span></h3>
+          <div class="urlbar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+            <span><b>votrecommerce</b>.velpera.bf</span>
+          </div>
+          <p>L'adresse la plus courte et la plus professionnelle : votre nom directement chez Velpera. Réservée avec vous, incluse dans les offres 2 à 5 pour les clients sous maintenance. Aucun frais, aucun renouvellement à gérer.</p>
+          <div class="price-line">0 FCFA <small>inclus</small></div>
+        </div>
+
+        <div class="sub-card reveal">
+          <h3>Domaine personnalisé <span class="tagp dark">À votre nom</span></h3>
+          <div class="urlbar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+            <span><b>votrecommerce</b>.com</span>
+          </div>
+          <p>Pour les commerces qui veulent leur propre adresse, leurs e-mails professionnels et une identité durable. Le domaine est enregistré à votre nom : il vous appartient.</p>
+          <div class="price-line">20 000 FCFA <small>par an</small></div>
+        </div>
+      </div>
+
+      <p class="sub-title reveal">Deux exemples de sous-domaines gratuits</p>
+      <div class="sub-grid">
+        <div class="sub-card reveal">
+          <h3>GitHub Pages <span class="tagp dark">Gratuit</span></h3>
+          <div class="urlbar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+            <span>https://<b>votrecommerce</b>.github.io</span>
+          </div>
+          <p>L'hébergement gratuit et fiable de GitHub. Parfait pour un site vitrine : on crée le dépôt à votre nom et on publie le site. HTTPS inclus, rien à payer, aucune limite de durée.</p>
+          <div class="price-line">0 FCFA <small>gratuit</small></div>
+        </div>
+
+        <div class="sub-card reveal">
+          <h3>Vercel <span class="tagp dark">Gratuit</span></h3>
+          <div class="urlbar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+            <span>https://<b>votrecommerce</b>.vercel.app</span>
+          </div>
+          <p>Mise en ligne quasi instantanée, HTTPS automatique. Idéal pour les boutiques en ligne et les applications : chaque modification validée est publiée en quelques secondes.</p>
+          <div class="price-line">0 FCFA <small>gratuit</small></div>
+        </div>
+      </div>
+
+      <p class="sub-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        Migration offerte : si vous commencez avec un sous-domaine et décidez plus tard de prendre votre propre domaine, on déplace le site et on met à jour vos liens sans interruption.
+      </p>
+    </div>
+  </section>
+
+  <!-- RÉALISATIONS -->
+  <section class="section" id="realisations">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Maquettes de référence</span>
+        <h2>Trois métiers, trois sites qui fonctionnent vraiment.</h2>
+        <p>Ouvrez-les, cliquez, réservez, commandez : ce ne sont pas des images, ce sont de vraies pages. Chaque démo est fournie avec ses coordonnées fictives.</p>
+      </div>
+
+      <div class="works">
+        <article class="work reveal">
+          <div class="work-thumb">
+            <svg viewBox="0 0 400 186" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D9A8"/><stop offset="1" stop-color="#D9783A"/></linearGradient></defs>
+              <rect width="400" height="186" fill="url(#g1)"/>
+              <circle cx="316" cy="46" r="26" fill="#FFE8B8"/>
+              <g fill="#8E4A1C"><path d="M40 186v-62a24 24 0 0148 0v62z"/><path d="M108 186v-44a18 18 0 0136 0v44z"/><path d="M214 186v-70a26 26 0 0152 0v70z"/><path d="M288 186v-40a18 18 0 0136 0v40z"/></g>
+              <g fill="#F6D9A8"><path d="M50 186v-52a14 14 0 0128 0v52z"/><path d="M117 186v-36a9 9 0 0118 0v36z"/><path d="M224 186v-60a16 16 0 0132 0v60z"/><path d="M297 186v-32a9 9 0 0118 0v32z"/></g>
+              <text x="26" y="40" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="22" fill="#3A1C08">Résidence Sya</text>
+              <text x="26" y="60" font-family="Inter,Arial,sans-serif" font-size="11" fill="#5C2E0C" letter-spacing="1.6">HÔTEL · OUAGADOUGOU</text>
+            </svg>
+          </div>
+          <div class="work-body">
+            <span class="work-tag">Démo 01 — Hôtellerie</span>
+            <h3>Résidence Sya</h3>
+            <p>Chambres, tarifs, services et réservation avec calcul du séjour envoyé directement sur WhatsApp.</p>
+            <a class="work-link" href="demos/hotel/index.html">Ouvrir la maquette <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="work reveal">
+          <div class="work-thumb">
+            <svg viewBox="0 0 400 186" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="186" fill="#16110D"/>
+              <circle cx="330" cy="150" r="120" fill="#C1440E" opacity=".55"/>
+              <circle cx="60" cy="20" r="80" fill="#F2B705" opacity=".18"/>
+              <text x="26" y="86" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="34" fill="#F5F2EA">Le Baobab</text>
+              <text x="26" y="114" font-family="Inter,Arial,sans-serif" font-size="12" fill="#F2B705" letter-spacing="2.2">MAQUIS · GRILLADES · OUAGA</text>
+              <rect x="26" y="132" width="104" height="28" rx="14" fill="#F2B705"/>
+              <text x="46" y="150" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="11" fill="#16110D">Commander</text>
+            </svg>
+          </div>
+          <div class="work-body">
+            <span class="work-tag">Démo 02 — Restauration</span>
+            <h3>Maquis Le Baobab</h3>
+            <p>Menu par catégories, panier réel, commande et réservation de table envoyées sur WhatsApp.</p>
+            <a class="work-link" href="demos/restaurant/index.html">Ouvrir la maquette <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="work reveal">
+          <div class="work-thumb">
+            <svg viewBox="0 0 400 186" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="186" fill="#1B1F4B"/>
+              <g opacity=".9">
+                <path d="M0 140l60-60 60 60z" fill="#E4572E"/><path d="M80 186l70-70 70 70z" fill="#F2B705"/><path d="M190 120l50-50 50 50z" fill="#2EC4B6"/><path d="M260 186l60-60 60 60z" fill="#E4572E"/>
+                <circle cx="330" cy="46" r="20" fill="#F2B705"/><rect x="30" y="40" width="36" height="36" rx="6" fill="#2EC4B6" transform="rotate(12 48 58)"/>
+              </g>
+              <text x="26" y="34" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="24" fill="#F5F2EA">Nafa Store</text>
+              <text x="26" y="52" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#C9C6F0" letter-spacing="2">MODE &amp; ACCESSOIRES</text>
+            </svg>
+          </div>
+          <div class="work-body">
+            <span class="work-tag">Démo 03 — E-commerce</span>
+            <h3>Nafa Store</h3>
+            <p>Catalogue filtrable, panier, quantités et commande complète envoyée sur WhatsApp.</p>
+            <a class="work-link" href="demos/boutique/index.html">Ouvrir la maquette <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </div>
+
+      <p class="works-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        Maquettes de démonstration : les noms, prix et coordonnées sont fictifs. Toutes les fonctions (réservation, panier, envoi WhatsApp) sont opérationnelles — les messages arrivent sur notre WhatsApp pour la démonstration.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROCESSUS -->
+  <section class="section section-alt" id="processus">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Comment ça se passe</span>
+        <h2>Quatre étapes, sept jours, aucune mauvaise surprise.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="num">01</div><h3>Échange de 15 minutes</h3><p>Par WhatsApp ou à votre commerce. On parle de votre activité, de vos clients et de ce que vous voulez obtenir.</p></div>
+        <div class="step reveal"><div class="num">02</div><h3>Maquette et devis</h3><p>Vous recevez une maquette à votre nom et un devis clair sous 48 h. Vous validez, on ajuste si besoin.</p></div>
+        <div class="step reveal"><div class="num">03</div><h3>Acompte et contenus</h3><p>50 % à la commande. Vous nous envoyez vos photos, textes et logo — ou on part de votre page Facebook.</p></div>
+        <div class="step reveal"><div class="num">04</div><h3>Mise en ligne et formation</h3><p>Le site est en ligne en 7 jours ouvrés. On vous montre comment le faire vivre, puis on reste joignables.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POURQUOI -->
+  <section class="section" id="pourquoi">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Pourquoi Velpera</span>
+        <h2>Un site pensé pour le Burkina Faso, pas pour un concours de design.</h2>
+      </div>
+      <div class="why">
+        <div class="why-item reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <h3>Léger, donc rapide même en 3G</h3>
+          <p>Pages optimisées, images compressées, aucune bibliothèque inutile : votre site s'affiche vite sur un téléphone d'entrée de gamme.</p>
+        </div>
+        <div class="why-item reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-8.5 8.3 8.6 8.6 0 01-3.9-.9L3 21l1.9-4.7A8.3 8.3 0 013.5 11.5 8.4 8.4 0 0112 3.2a8.4 8.4 0 019 8.3z"/></svg></span>
+          <h3>WhatsApp d'abord</h3>
+          <p>Chaque page pousse vos visiteurs vers WhatsApp : commande, réservation ou simple question. Vous répondez là où vous êtes déjà.</p>
+        </div>
+        <div class="why-item reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.5C7.9 19.3 5 15.4 5 11V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Le site vous appartient</h3>
+          <p>Après paiement intégral, le code et les contenus sont à vous. Pas de plateforme fermée, pas de prise en otage.</p>
+        </div>
+        <div class="why-item reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <h3>Un interlocuteur local</h3>
+          <p>Basés à Ouagadougou, joignables sur WhatsApp. On se voit si besoin, on comprend vos contraintes et votre marché.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Questions fréquentes</span>
+        <h2>Ce qu'on nous demande le plus.</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Combien coûte un site avec Velpera ? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Une page complète coûte 75 000 FCFA. Un site vitrine de 3 à 5 pages, 150 000 FCFA. Le pack avec fiche Google et WhatsApp Business, 250 000 FCFA. Une boutique en ligne, 500 000 FCFA. Le domaine et l'hébergement coûtent 20 000 FCFA par an — ou rien si vous choisissez un sous-domaine Velpera.</p>
+        </details>
+        <details>
+          <summary>Je n'ai pas de nom de domaine, est-ce obligatoire ? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Non. On peut mettre votre site en ligne sur un sous-domaine gratuit : <b>votrecommerce.velpera.bf</b>, <b>votrecommerce.github.io</b> (GitHub Pages) ou <b>votrecommerce.vercel.app</b> (Vercel). Vous pourrez passer plus tard à votre propre domaine (.com) pour 20 000 FCFA par an, sans rien casser.</p>
+        </details>
+        <details>
+          <summary>Combien de temps pour avoir mon site ? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>7 jours ouvrés à compter de la réception de l'acompte et de vos contenus (photos, textes, logo). Si vous n'avez pas de photos, on part de votre page Facebook et on vous guide.</p>
+        </details>
+        <details>
+          <summary>Comment je paie ? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>50 % à la commande, 50 % à la mise en ligne. Orange Money, Moov Money, espèces ou virement. Pour les petits budgets, le paiement peut être échelonné en deux ou trois fois.</p>
+        </details>
+        <details>
+          <summary>Le site m'appartient-il vraiment ? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Oui. Après paiement intégral, le code, les contenus et le nom de domaine (s'il est à votre nom) vous appartiennent. Vous restez libre de partir ailleurs, et on vous fournit les accès.</p>
+        </details>
+        <details>
+          <summary>Je n'ai ni photos ni textes, c'est un problème ? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Non. On part de votre page Facebook et de ce que vous nous racontez. La rédaction des textes est facturée 15 000 FCFA par page, et la retouche de 10 photos 15 000 FCFA.</p>
+        </details>
+        <details>
+          <summary>Et après la mise en ligne, qui s'occupe du site ? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Vous pouvez le gérer vous-même : on vous forme 1 h à la mise en ligne. Si vous préférez qu'on s'en occupe, la maintenance commence à 10 000 FCFA par mois (sauvegardes, mises à jour, modifications de contenu, support).</p>
+        </details>
+        <details>
+          <summary>Vous faites aussi les applications ? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p>Oui, sur cahier des charges, à partir de 750 000 FCFA : espace client, prise de rendez-vous, gestion de stock, tableau de bord. On commence par un atelier de cadrage pour définir le périmètre exact.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container contact">
+      <div class="contact-info reveal">
+        <span class="sec-tag">Contact</span>
+        <h2>Parlons de votre projet.</h2>
+        <p>Décrivez-nous votre commerce en deux lignes. On vous répond avec une première idée et une maquette sous 48 h.</p>
+        <div class="contact-lines">
+          <div class="cline">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4zm-3 4.3c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.2-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.7-1.8c-.2-.4-.4-.4-.6-.4h-.2z"/></svg></span>
+            <div><small>WhatsApp Business</small><a href="https://wa.me/22646872400" target="_blank" rel="noopener">+226 46 87 24 00</a></div>
+          </div>
+          <div class="cline">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
+            <div><small>E-mail</small><a href="mailto:velpera.contact@gmail.com">velpera.contact@gmail.com</a></div>
+          </div>
+          <div class="cline">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <div><small>Localisation</small>Ouagadougou, Burkina Faso</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form-card reveal" id="devis-form" novalidate>
+        <h3>Demander un devis gratuit</h3>
+        <p class="hint">Remplissez ce formulaire : votre message part directement sur notre WhatsApp, prêt à envoyer.</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-nom">Votre nom</label>
+            <input id="f-nom" name="nom" type="text" autocomplete="name" placeholder="Ex. Awa Ouédraogo" required>
+          </div>
+          <div class="field">
+            <label for="f-activite">Votre activité</label>
+            <input id="f-activite" name="activite" type="text" placeholder="Ex. Restaurant, hôtel, boutique…" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-offre">Offre qui vous intéresse</label>
+          <select id="f-offre" name="offre">
+            <option value="">Je ne sais pas encore, conseillez-moi</option>
+            <option>Vitrine Essentiel — 75 000 FCFA</option>
+            <option>Vitrine Pro — 150 000 FCFA</option>
+            <option>Pack Présence Locale — 250 000 FCFA</option>
+            <option>Réservation / Commande — 350 000 FCFA</option>
+            <option>Boutique en ligne — 500 000 FCFA</option>
+            <option>Application sur mesure — à partir de 750 000 FCFA</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-message">Votre projet en quelques mots</label>
+          <textarea id="f-message" name="message" placeholder="Ex. J'ai une résidence de 6 chambres à Ouaga 2000 et je veux pouvoir recevoir les réservations sur WhatsApp."></textarea>
+        </div>
+        <button class="btn btn-wa" type="submit" style="width:100%">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4zm-3 4.3c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.2-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.7-1.8c-.2-.4-.4-.4-.6-.4h-.2z"/></svg>
+          Envoyer sur WhatsApp
         </button>
+        <p class="form-note" id="form-msg">Aucun paiement n'est demandé à cette étape. Vous pouvez aussi nous écrire directement à velpera.contact@gmail.com.</p>
+      </form>
     </div>
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-5 space-y-4">
-        <a href="#services" class="block text-gray-600 font-medium">Services</a>
-        <a href="#tarifs" class="block text-gray-600 font-medium">Tarifs</a>
-        <a href="#realisations" class="block text-gray-600 font-medium">Réalisations</a>
-        <a href="#faq" class="block text-gray-600 font-medium">FAQ</a>
-        <a href="#contact" class="block bg-brand-600 text-white text-center px-5 py-3 rounded-lg font-semibold">Demander un devis →</a>
-    </div>
-</nav>
+  </section>
+</main>
 
-<!-- HERO -->
-<section class="hero-bg hero-grid min-h-screen flex items-center pt-16 relative overflow-hidden">
-    <div class="absolute top-1/4 left-10 w-72 h-72 bg-brand-600/10 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl"></div>
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-20 md:py-28 grid lg:grid-cols-2 gap-16 items-center relative z-10">
-        <div>
-            <div class="flex flex-wrap gap-2 mb-6">
-                <span class="inline-flex items-center gap-1.5 bg-green-500/15 border border-green-500/20 text-green-400 px-3.5 py-1.5 rounded-full text-xs font-semibold">
-                    <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
-                    Disponible maintenant
-                </span>
-                <span class="inline-flex items-center gap-1.5 bg-brand-500/15 border border-brand-500/20 text-brand-400 px-3.5 py-1.5 rounded-full text-xs font-semibold">
-                    ⚡ Livraison 48h
-                </span>
-            </div>
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-900 text-white leading-[1.1] mb-6">
-                Votre site professionnel<br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-purple-400 to-pink-400">pour 35 000 FCFA</span>
-            </h1>
-            <p class="text-gray-400 text-lg md:text-xl leading-relaxed mb-8 max-w-xl">
-                Sites vitrines, applications Android et solutions IA pour les entreprises au Burkina Faso. <strong class="text-gray-300">Hammer your site.</strong>
-            </p>
-            <div class="flex flex-wrap gap-4 mb-10">
-                <a href="#contact" class="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-700 transition glow-green flex items-center gap-2 text-base">🚀 Obtenir mon site</a>
-                <a href="#tarifs" class="border border-white/15 hover:border-white/30 text-white px-8 py-4 rounded-xl font-600 transition flex items-center gap-2 text-base">Voir les tarifs <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div><div><div class="text-white text-sm font-600">Satisfait ou remboursé</div><div class="text-gray-500 text-xs">Garantie 7 jours</div></div></div>
-                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div><div><div class="text-white text-sm font-600">Paiement Mobile Money</div><div class="text-gray-500 text-xs">Wave · Orange · Moov</div></div></div>
-                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div><div><div class="text-white text-sm font-600">SEO & HTTPS inclus</div><div class="text-gray-500 text-xs">Google-ready</div></div></div>
-                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0"><svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div><div><div class="text-white text-sm font-600">Modifications incluses</div><div class="text-gray-500 text-xs">Sans frais supplémentaires</div></div></div>
-            </div>
-        </div>
-        <div class="hidden lg:block">
-            <div class="float-anim">
-                <div class="bg-white/[0.03] backdrop-blur-sm border border-white/10 rounded-2xl p-8">
-                    <div class="flex items-center gap-2 mb-6">
-                        <div class="w-3 h-3 rounded-full bg-red-400/80"></div>
-                        <div class="w-3 h-3 rounded-full bg-yellow-400/80"></div>
-                        <div class="w-3 h-3 rounded-full bg-green-400/80"></div>
-                        <span class="ml-3 text-gray-500 text-xs font-mono">hammer — projet</span>
-                    </div>
-                    <div class="font-mono text-sm space-y-1.5">
-                        <p class="text-gray-500">// Votre projet</p>
-                        <p><span class="text-purple-400">const</span> <span class="text-blue-300">site</span> = {</p>
-                        <p class="pl-5"><span class="text-green-400">type</span>: <span class="text-amber-300">"Vitrine Pro"</span>,</p>
-                        <p class="pl-5"><span class="text-green-400">pages</span>: <span class="text-orange-300">5</span>,</p>
-                        <p class="pl-5"><span class="text-green-400">prix</span>: <span class="text-amber-300">"65 000 FCFA"</span>,</p>
-                        <p class="pl-5"><span class="text-green-400">delai</span>: <span class="text-amber-300">"48h"</span>,</p>
-                        <p class="pl-5"><span class="text-green-400">seo</span>: <span class="text-blue-300">true</span>,</p>
-                        <p class="pl-5"><span class="text-green-400">garantie</span>: <span class="text-amber-300">"7 jours"</span></p>
-                        <p>};</p>
-                        <p class="mt-3"><span class="text-purple-400">await</span> <span class="text-blue-300">hammer</span>.build(site);</p>
-                        <p class="text-green-400 mt-2">✓ En ligne — Visible sur Google</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/lockup-blanc.png" alt="Velpera" width="168" height="51">
+        <p>Studio web à Ouagadougou. Des sites rapides, pensés pour le mobile et WhatsApp, qui travaillent pour votre commerce.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Offres</h4>
+        <a href="#offres">Vitrine Essentiel</a>
+        <a href="#offres">Vitrine Pro</a>
+        <a href="#offres">Pack Présence Locale</a>
+        <a href="#offres">Boutique en ligne</a>
+        <a href="#offres">Application sur mesure</a>
+      </div>
+      <div class="foot-col">
+        <h4>Maquettes</h4>
+        <a href="demos/hotel/index.html">Résidence Sya — hôtel</a>
+        <a href="demos/restaurant/index.html">Maquis Le Baobab</a>
+        <a href="demos/boutique/index.html">Nafa Store — boutique</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="https://wa.me/22646872400" target="_blank" rel="noopener">WhatsApp : +226 46 87 24 00</a>
+        <a href="mailto:velpera.contact@gmail.com">velpera.contact@gmail.com</a>
+        <span>Ouagadougou, Burkina Faso</span>
+      </div>
     </div>
-</section>
-
-<!-- TRUST BAR -->
-<section class="bg-gray-900 border-t border-white/5 py-3.5 overflow-hidden">
-    <div class="flex whitespace-nowrap marquee-track">
-        <div class="flex items-center gap-10 px-5 text-gray-400 text-xs font-semibold tracking-wide uppercase">
-            <span>🇧🇫 Ouagadougou & Bobo-Dioulasso</span><span class="text-gray-700">•</span>
-            <span>⚡ Livraison 48h</span><span class="text-gray-700">•</span>
-            <span>🔒 SSL & HTTPS</span><span class="text-gray-700">•</span>
-            <span>📱 100% Responsive</span><span class="text-gray-700">•</span>
-            <span>🔍 SEO Optimisé</span><span class="text-gray-700">•</span>
-            <span>🤖 IA Disponible</span><span class="text-gray-700">•</span>
-            <span>💳 Wave · Orange · Moov</span><span class="text-gray-700">•</span>
-            <span>✅ Satisfait ou Remboursé</span><span class="text-gray-700">•</span>
-        </div>
-        <div class="flex items-center gap-10 px-5 text-gray-400 text-xs font-semibold tracking-wide uppercase">
-            <span>🇧🇫 Ouagadougou & Bobo-Dioulasso</span><span class="text-gray-700">•</span>
-            <span>⚡ Livraison 48h</span><span class="text-gray-700">•</span>
-            <span>🔒 SSL & HTTPS</span><span class="text-gray-700">•</span>
-            <span>📱 100% Responsive</span><span class="text-gray-700">•</span>
-            <span>🔍 SEO Optimisé</span><span class="text-gray-700">•</span>
-            <span>🤖 IA Disponible</span><span class="text-gray-700">•</span>
-            <span>💳 Wave · Orange · Moov</span><span class="text-gray-700">•</span>
-            <span>✅ Satisfait ou Remboursé</span><span class="text-gray-700">•</span>
-        </div>
+    <div class="foot-bottom">
+      <span>© 2026 Velpera. Tous droits réservés.</span>
+      <span>Prix en FCFA · Devis valables 15 jours</span>
     </div>
-</section>
-
-<!-- COMPARISON -->
-<section class="py-20 md:py-28 bg-white">
-    <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-14 reveal">
-            <span class="tag text-brand-600 bg-brand-50 px-3 py-1.5 rounded-full">Pourquoi Hammer</span>
-            <h2 class="text-3xl md:text-5xl font-900 mt-5 text-gray-900">Les agences vous facturent <span class="text-red-500 line-through">800 000 FCFA</span></h2>
-            <p class="text-gray-400 mt-3 text-lg">Nous faisons la même chose, mieux et moins cher.</p>
-        </div>
-        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <div class="bg-red-50/70 rounded-2xl p-8 border border-red-100 reveal">
-                <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center"><span class="text-lg">🏢</span></div><div class="tag text-red-500">Agence classique</div></div>
-                <ul class="space-y-3 text-gray-600">
-                    <li class="flex gap-3"><span class="text-red-400 mt-0.5">✕</span><span><strong class="text-gray-900">800 000 à 1 200 000 FCFA</strong> pour un site vitrine</span></li>
-                    <li class="flex gap-3"><span class="text-red-400 mt-0.5">✕</span><span><strong class="text-gray-900">2 à 6 semaines</strong> de délai</span></li>
-                    <li class="flex gap-3"><span class="text-red-400 mt-0.5">✕</span><span>Frais d'hébergement séparés</span></li>
-                    <li class="flex gap-3"><span class="text-red-400 mt-0.5">✕</span><span>Modifications facturées</span></li>
-                    <li class="flex gap-3"><span class="text-red-400 mt-0.5">✕</span><span>Pas de garantie satisfaction</span></li>
-                    <li class="flex gap-3"><span class="text-red-400 mt-0.5">✕</span><span>Suivi client lent</span></li>
-                </ul>
-            </div>
-            <div class="bg-green-50 rounded-2xl p-8 border-2 border-green-200 reveal">
-                <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center"><span class="text-lg">🔨</span></div><div class="tag text-green-600">Hammer</div></div>
-                <ul class="space-y-3 text-gray-700">
-                    <li class="flex gap-3"><span class="text-green-500 mt-0.5">✓</span><span><strong class="text-gray-900">À partir de 35 000 FCFA</strong></span></li>
-                    <li class="flex gap-3"><span class="text-green-500 mt-0.5">✓</span><span><strong class="text-gray-900">Livraison en 48h</strong></span></li>
-                    <li class="flex gap-3"><span class="text-green-500 mt-0.5">✓</span><span><strong class="text-gray-900">Déploiement gratuit</strong> (sous-domaine inclus)</span></li>
-                    <li class="flex gap-3"><span class="text-green-500 mt-0.5">✓</span><span><strong class="text-gray-900">Modifications incluses</strong></span></li>
-                    <li class="flex gap-3"><span class="text-green-500 mt-0.5">✓</span><span><strong class="text-gray-900">Satisfait ou remboursé 7j</strong></span></li>
-                    <li class="flex gap-3"><span class="text-green-500 mt-0.5">✓</span><span><strong class="text-gray-900">Disponible sur WhatsApp</strong></span></li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services" class="py-20 md:py-28 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-14 reveal">
-            <span class="tag text-brand-600 bg-brand-50 px-3 py-1.5 rounded-full">Services</span>
-            <h2 class="text-3xl md:text-5xl font-900 mt-5 text-gray-900">Des solutions pour <span class="text-brand-600">chaque besoin</span></h2>
-            <p class="text-gray-400 mt-3 max-w-xl mx-auto">Sites vitrines, applications Android, chatbots IA — tout pour que votre entreprise soit visible en ligne.</p>
-        </div>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="card-lift bg-white rounded-2xl p-8 border border-gray-100 reveal">
-                <div class="w-14 h-14 bg-brand-50 rounded-2xl flex items-center justify-center mb-6"><svg class="w-7 h-7 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
-                <h3 class="text-xl font-800 text-gray-900 mb-3">Sites Web</h3>
-                <p class="text-gray-500 leading-relaxed mb-6">Sites vitrines, landing pages, e-commerce. Design moderne, responsive, optimisé pour Google. Déploiement gratuit.</p>
-                <div><span class="text-brand-600 font-700">À partir de 35 000 FCFA</span><span class="block text-gray-400 text-xs mt-0.5">≈ 53€</span></div>
-            </div>
-            <div class="card-lift bg-white rounded-2xl p-8 border border-gray-100 reveal">
-                <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mb-6"><svg class="w-7 h-7 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
-                <h3 class="text-xl font-800 text-gray-900 mb-3">Applications Android</h3>
-                <p class="text-gray-500 leading-relaxed mb-6">Apps natives Android : RDV, fidélité, catalogue, livraison. Déploiement Google Play inclus.</p>
-                <div><span class="text-purple-600 font-700">À partir de 150 000 FCFA</span><span class="block text-gray-400 text-xs mt-0.5">≈ 229€</span></div>
-            </div>
-            <div class="card-lift bg-white rounded-2xl p-8 border border-gray-100 reveal">
-                <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6"><svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
-                <h3 class="text-xl font-800 text-gray-900 mb-3">Solutions IA</h3>
-                <p class="text-gray-500 leading-relaxed mb-6">Chatbots 24h/24, automatisation, contenu IA. Répondez à vos clients même la nuit.</p>
-                <div><span class="text-blue-600 font-700">À partir de 35 000 FCFA</span><span class="block text-gray-400 text-xs mt-0.5">≈ 53€</span></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- PROCESS -->
-<section class="py-20 md:py-28 bg-white">
-    <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-14 reveal">
-            <span class="tag text-brand-600 bg-brand-50 px-3 py-1.5 rounded-full">Processus</span>
-            <h2 class="text-3xl md:text-5xl font-900 mt-5 text-gray-900">4 étapes, <span class="text-brand-600">zéro complication</span></h2>
-        </div>
-        <div class="grid md:grid-cols-4 gap-6">
-            <div class="text-center reveal"><div class="w-16 h-16 bg-brand-600 text-white rounded-2xl flex items-center justify-center text-2xl font-900 mx-auto mb-5">1</div><h4 class="font-700 text-gray-900 mb-2">Contactez-nous</h4><p class="text-gray-500 text-sm">Formulaire ou WhatsApp. Disponible 7j/7, réponse en 1h.</p></div>
-            <div class="text-center reveal"><div class="w-16 h-16 bg-brand-600 text-white rounded-2xl flex items-center justify-center text-2xl font-900 mx-auto mb-5">2</div><h4 class="font-700 text-gray-900 mb-2">Validez le devis</h4><p class="text-gray-500 text-sm">Devis gratuit, prix fixe, zéro frais cachés. Pas d'engagement.</p></div>
-            <div class="text-center reveal"><div class="w-16 h-16 bg-brand-600 text-white rounded-2xl flex items-center justify-center text-2xl font-900 mx-auto mb-5">3</div><h4 class="font-700 text-gray-900 mb-2">On construit</h4><p class="text-gray-500 text-sm">Design, développement, tests. Modifications incluses.</p></div>
-            <div class="text-center reveal"><div class="w-16 h-16 bg-green-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-5"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div><h4 class="font-700 text-gray-900 mb-2">C'est en ligne</h4><p class="text-gray-500 text-sm">Votre site est livré et déployé. Prêt à être visible.</p></div>
-        </div>
-    </div>
-</section>
-
-<!-- TARIFS -->
-<section id="tarifs" class="py-20 md:py-28 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-14 reveal">
-            <span class="tag text-brand-600 bg-brand-50 px-3 py-1.5 rounded-full">Tarifs</span>
-            <h2 class="text-3xl md:text-5xl font-900 mt-5 text-gray-900">Des prix clairs, <span class="text-brand-600">sans surprise</span></h2>
-            <p class="text-gray-400 mt-3">1€ ≈ 655 FCFA · Paiement par Wave, Orange Money, Moov Money, PayPal</p>
-        </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Essentiel -->
-            <div class="card-lift bg-white rounded-2xl p-7 border border-gray-200 reveal">
-                <div class="tag text-gray-400 mb-3">Essentiel</div>
-                <p class="text-gray-400 text-sm mb-5">Landing page · 1 page</p>
-                <div class="mb-1"><span class="text-4xl font-900 text-gray-900">35 000</span></div>
-                <div class="text-gray-400 text-sm mb-6">FCFA <span class="text-gray-300">· ≈ 53€</span></div>
-                <ul class="space-y-2.5 text-sm text-gray-600 mb-7">
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 1 page responsive</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> SEO de base</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Formulaire de contact</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Déploiement gratuit</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> HTTPS & SSL</li>
-                </ul>
-                <a href="#contact" class="block text-center border-2 border-brand-600 text-brand-600 py-3 rounded-xl font-600 hover:bg-brand-600 hover:text-white transition text-sm">Choisir cette offre</a>
-            </div>
-            <!-- Pro -->
-            <div class="card-lift rounded-2xl p-7 border-2 border-brand-600 relative reveal">
-                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-600 text-white tag px-4 py-1.5 rounded-full flex items-center gap-1.5">⭐ Le plus demandé</div>
-                <div class="bg-brand-600 rounded-t-2xl -mt-7 -mx-7 mb-5 px-7 pt-10 pb-6">
-                    <div class="tag text-brand-200 mb-1">Pro</div>
-                    <p class="text-brand-100 text-sm">Site complet · 3-5 pages</p>
-                </div>
-                <div class="mb-1"><span class="text-4xl font-900 text-gray-900">65 000</span></div>
-                <div class="text-gray-400 text-sm mb-6">FCFA <span class="text-gray-300">· ≈ 99€</span></div>
-                <ul class="space-y-2.5 text-sm text-gray-600 mb-7">
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 3 à 5 pages</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Tout de Essentiel inclus</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Google Analytics</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Liens réseaux sociaux</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 5 rounds de modifications</li>
-                </ul>
-                <a href="#contact" class="block text-center bg-brand-600 text-white py-3 rounded-xl font-600 hover:bg-brand-700 transition text-sm glow-brand">Choisir cette offre</a>
-            </div>
-            <!-- Pack IA -->
-            <div class="card-lift bg-white rounded-2xl p-7 border border-gray-200 reveal">
-                <div class="tag text-gray-400 mb-3">Pack IA</div>
-                <p class="text-gray-400 text-sm mb-5">Site + Chatbot intelligent</p>
-                <div class="mb-1"><span class="text-4xl font-900 text-gray-900">150 000</span></div>
-                <div class="text-gray-400 text-sm mb-6">FCFA <span class="text-gray-300">· ≈ 229€</span></div>
-                <ul class="space-y-2.5 text-sm text-gray-600 mb-7">
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Tout de Pro inclus</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Chatbot IA 24h/24</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Formé sur vos produits</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Multi-langue</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Support 1 mois inclus</li>
-                </ul>
-                <a href="#contact" class="block text-center border-2 border-brand-600 text-brand-600 py-3 rounded-xl font-600 hover:bg-brand-600 hover:text-white transition text-sm">Choisir cette offre</a>
-            </div>
-            <!-- App Mobile -->
-            <div class="card-lift bg-white rounded-2xl p-7 border border-gray-200 reveal">
-                <div class="tag text-gray-400 mb-3">App Android</div>
-                <p class="text-gray-400 text-sm mb-5">Application native Android</p>
-                <div class="mb-1"><span class="text-4xl font-900 text-gray-900">250 000</span></div>
-                <div class="text-gray-400 text-sm mb-6">FCFA <span class="text-gray-300">· ≈ 382€</span></div>
-                <ul class="space-y-2.5 text-sm text-gray-600 mb-7">
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> App Android native</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Google Play Store</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Notifications push</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Dashboard admin</li>
-                    <li class="flex gap-2.5 items-start"><svg class="w-4 h-4 text-green-500 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Support 3 mois inclus</li>
-                </ul>
-                <a href="#contact" class="block text-center border-2 border-brand-600 text-brand-600 py-3 rounded-xl font-600 hover:bg-brand-600 hover:text-white transition text-sm">Choisir cette offre</a>
-            </div>
-        </div>
-        <div class="mt-12 text-center reveal">
-            <div class="inline-flex items-center gap-4 bg-green-50 border border-green-200 rounded-2xl px-8 py-4">
-                <span class="text-3xl">🛡️</span>
-                <div class="text-left">
-                    <div class="text-green-700 font-700">Satisfait ou remboursé — 7 jours</div>
-                    <div class="text-green-600 text-sm">Si le résultat ne correspond pas au brief, remboursement intégral.</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- AVIS -->
-<section id="avis" class="py-20 md:py-28 bg-white">
-    <div class="max-w-3xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-14 reveal">
-            <span class="tag text-brand-600 bg-brand-50 px-3 py-1.5 rounded-full">Avis clients</span>
-            <h2 class="text-3xl md:text-4xl font-900 mt-5 text-gray-900">La preuve par l'exemple</h2>
-        </div>
-        <div class="bg-gradient-to-br from-brand-50 to-purple-50 rounded-2xl p-10 md:p-14 text-center border border-brand-100/50 reveal">
-            <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm">
-                <svg class="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-            </div>
-            <h3 class="text-xl font-800 text-gray-900 mb-3">Les premiers avis arrivent bientôt</h3>
-            <p class="text-gray-500 leading-relaxed mb-8 max-w-md mx-auto">Nous venons de lancer Hammer. Nous ne publions aucun avis inventé — chaque retour sera authentique et vérifié.</p>
-            <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-600">
-                <div class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Avis vérifiés uniquement</div>
-                <div class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Zéro avis fictif</div>
-                <div class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Bon ou mauvais, on publie</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- REALISATIONS -->
-<section id="realisations" class="py-20 md:py-28 bg-gray-50">
-    <div class="max-w-3xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-14 reveal">
-            <span class="tag text-brand-600 bg-brand-50 px-3 py-1.5 rounded-full">Réalisations</span>
-            <h2 class="text-3xl md:text-5xl font-900 mt-5 text-gray-900">Votre projet sera <span class="text-brand-600">le premier</span></h2>
-        </div>
-        <div class="bg-gradient-to-br from-brand-50 to-white rounded-2xl p-10 md:p-14 text-center border border-brand-100/50 reveal">
-            <div class="w-20 h-20 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <svg class="w-10 h-10 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <h3 class="text-xl font-800 text-gray-900 mb-3">Le portfolio se construit avec vous</h3>
-            <p class="text-gray-500 leading-relaxed mb-6 max-w-lg mx-auto">Hammer vient d'être lancé. Plutôt que d'afficher de faux projets, nous préférons vous montrer ce que nous savons faire sur <strong>votre</strong> projet. Le premier client bénéficie d'un suivi prioritaire et d'un tarif de lancement.</p>
-            <a href="#contact" class="inline-flex items-center gap-2 bg-brand-600 text-white px-6 py-3 rounded-xl font-600 hover:bg-brand-700 transition">🚀 Soyez le premier client</a>
-        </div>
-    </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" class="py-20 md:py-28 bg-white">
-    <div class="max-w-3xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-14 reveal">
-            <span class="tag text-brand-600 bg-brand-50 px-3 py-1.5 rounded-full">FAQ</span>
-            <h2 class="text-3xl md:text-4xl font-900 mt-5 text-gray-900">Questions fréquentes</h2>
-        </div>
-        <div class="space-y-3">
-            <details class="group bg-gray-50 rounded-xl border border-gray-100 reveal" open>
-                <summary class="flex items-center justify-between p-6 cursor-pointer font-600 text-gray-900">C'est possible, un site pro à 35 000 FCFA ?<svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Oui. Pas de bureau, pas de commercial, pas de frais généraux. On travaille avec des outils modernes qui réduisent le temps de production. Le résultat est identique à ce qu'une agence facture 800 000 FCFA.</p>
-            </details>
-            <details class="group bg-gray-50 rounded-xl border border-gray-100 reveal">
-                <summary class="flex items-center justify-between p-6 cursor-pointer font-600 text-gray-900">Combien de temps pour recevoir mon site ?<svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Landing page : 24-48h. Site complet : 3-5 jours. App Android : 1-3 semaines. On ne commence qu'après votre validation du devis.</p>
-            </details>
-            <details class="group bg-gray-50 rounded-xl border border-gray-100 reveal">
-                <summary class="flex items-center justify-between p-6 cursor-pointer font-600 text-gray-900">Comment je paie ?<svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Wave, Orange Money, Moov Money, PayPal, virement bancaire. 50% à la commande, 50% à la livraison. Taux : 1€ = 655 FCFA.</p>
-            </details>
-            <details class="group bg-gray-50 rounded-xl border border-gray-100 reveal">
-                <summary class="flex items-center justify-between p-6 cursor-pointer font-600 text-gray-900">Le déploiement et le domaine, c'est comment ?<svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Votre site est déployé gratuitement sur un sous-domaine (ex: votre-site.hammer.app). Si vous voulez votre propre nom de domaine (ex: votre-site.com), c'est possible — vous l'achetez et on le configure. Pas de frais d'hébergement cachés.</p>
-            </details>
-            <details class="group bg-gray-50 rounded-xl border border-gray-100 reveal">
-                <summary class="flex items-center justify-between p-6 cursor-pointer font-600 text-gray-900">Et si je ne suis pas satisfait ?<svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Garantie satisfait ou remboursé sous 7 jours. Si le résultat ne correspond pas au brief validé ensemble, remboursement intégral sans justification.</p>
-            </details>
-            <details class="group bg-gray-50 rounded-xl border border-gray-100 reveal">
-                <summary class="flex items-center justify-between p-6 cursor-pointer font-600 text-gray-900">Je n'y connais rien en informatique ?<svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary>
-                <p class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">Aucun problème. On s'occupe de tout : design, développement, déploiement, mise en ligne. Vous n'avez qu'à décrire votre besoin et valider les livrables.</p>
-            </details>
-        </div>
-    </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="hero-bg hero-grid py-20 md:py-28 relative overflow-hidden">
-    <div class="absolute top-0 left-1/3 w-96 h-96 bg-brand-600/10 rounded-full blur-3xl"></div>
-    <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center relative z-10">
-        <div class="reveal">
-            <span class="inline-flex items-center gap-2 bg-green-500/15 border border-green-500/20 text-green-400 px-4 py-2 rounded-full text-xs font-semibold mb-6">✅ Devis gratuit — Réponse en 1h</span>
-            <h2 class="text-3xl md:text-5xl font-900 text-white mb-4">Prêt à être visible en ligne ?</h2>
-            <p class="text-gray-400 text-lg mb-10 max-w-lg mx-auto">Décrivez votre projet. Devis gratuit, sans engagement, réponse sous 1h.</p>
-        </div>
-        <form id="contact-form" action="https://formsubmit.co/hammer.builde@gmail.com" method="POST" class="max-w-lg mx-auto space-y-4 text-left reveal">
-            <input type="hidden" name="_subject" value="🔨 Nouvelle demande de devis — Hammer">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="">
-            <input type="text" name="_honey" style="display:none">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <input type="text" name="Nom" placeholder="Votre nom" required class="w-full px-5 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-200 transition text-sm">
-                <input type="tel" name="Téléphone" placeholder="WhatsApp" required class="w-full px-5 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-200 transition text-sm">
-            </div>
-            <input type="email" name="Email" placeholder="Votre email" required class="w-full px-5 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-200 transition text-sm">
-            <select name="Offre" required class="w-full px-5 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-200 transition text-sm appearance-none">
-                <option value="" disabled selected>Quelle offre vous intéresse ?</option>
-                <option value="Essentiel — 35 000 FCFA">Essentiel — 35 000 FCFA</option>
-                <option value="Pro — 65 000 FCFA">Pro — 65 000 FCFA</option>
-                <option value="Pack IA — 150 000 FCFA">Pack IA — 150 000 FCFA</option>
-                <option value="App Android — 250 000 FCFA">App Android — 250 000 FCFA</option>
-                <option value="Sur devis">Sur devis</option>
-            </select>
-            <textarea name="Projet" placeholder="Décrivez votre projet (type d'entreprise, secteur, ville...)..." rows="4" required class="w-full px-5 py-4 rounded-xl bg-white border border-gray-200 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-200 transition resize-none text-sm"></textarea>
-            <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-700 text-lg transition glow-green">🚀 Recevoir mon devis gratuit</button>
-        </form>
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-6 text-gray-500 text-xs">
-            <span>🔒 Données sécurisées</span>
-            <span>⏱️ Réponse en 1h</span>
-            <span>💚 Sans engagement</span>
-        </div>
-    </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="bg-gray-950 text-gray-400 py-14 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-            <a href="#" class="logo-mark">
-                <svg viewBox="0 0 120 120" width="32" height="32"><rect width="120" height="120" rx="28" fill="url(#ftBg)"/><defs><linearGradient id="ftBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect x="30" y="52" width="12" height="42" rx="4" fill="rgba(255,255,255,0.9)" transform="rotate(-30, 36, 73)"/><rect x="48" y="32" width="36" height="14" rx="4" fill="white" transform="rotate(-30, 66, 39)"/><circle cx="78" cy="28" r="3" fill="#facc15" opacity="0.9"/><circle cx="84" cy="22" r="2" fill="#facc15" opacity="0.6"/><circle cx="82" cy="32" r="1.5" fill="#facc15" opacity="0.4"/></svg>
-                <span class="hammer-text text-lg text-white">Hammer<span class="text-brand-400">.</span></span>
-            </a>
-            <div class="flex flex-wrap gap-6 text-sm">
-                <a href="#services" class="hover:text-white transition">Services</a>
-                <a href="#tarifs" class="hover:text-white transition">Tarifs</a>
-                <a href="#realisations" class="hover:text-white transition">Réalisations</a>
-                <a href="#faq" class="hover:text-white transition">FAQ</a>
-                <a href="#contact" class="hover:text-white transition">Contact</a>
-            </div>
-        </div>
-        <div class="mt-8 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p class="text-sm">© 2026 Hammer. Ouagadougou, Burkina Faso. <span class="text-brand-400 italic">Hammer your site.</span></p>
-            <div class="flex items-center gap-4 text-xs">
-                <span>Paiement :</span>
-                <span class="font-600">📱 Wave</span>
-                <span class="font-600">📱 Orange Money</span>
-                <span class="font-600">📱 Moov Money</span>
-                <span class="font-600">💳 PayPal</span>
-            </div>
-        </div>
-    </div>
+  </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/22646872400?text=Bonjour%20Velpera%2C%20je%20souhaite%20un%20devis%20pour%20un%20site%20web." target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4zm-3 4.3c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.5.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.2-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.7-1.8c-.2-.4-.4-.4-.6-.4h-.2z"/></svg>
+</a>
+
 <script>
-document.getElementById('menu-btn').addEventListener('click',()=>{document.getElementById('mobile-menu').classList.toggle('hidden')});
-document.querySelectorAll('#mobile-menu a').forEach(l=>l.addEventListener('click',()=>document.getElementById('mobile-menu').classList.add('hidden')));
-const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('active');obs.unobserve(en.target)}})},{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-document.getElementById('contact-form').addEventListener('submit',e=>{const b=e.target.querySelector('button[type="submit"]');b.textContent='⏳ Envoi en cours...';b.disabled=true});
+(function(){
+  "use strict";
+  var WA = "22646872400";
+
+  // Menu mobile
+  var burger = document.getElementById("burger"), nav = document.getElementById("nav");
+  if (burger) {
+    burger.addEventListener("click", function(){
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function(e){
+      if (e.target.tagName === "A") { nav.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
+    });
+  }
+
+  // Révélation au défilement
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: .12 });
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add("in"); }); }
+
+  // Pré-remplissage de l'offre quand on clique sur "Choisir…"
+  document.querySelectorAll("[data-offer]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var sel = document.getElementById("f-offre"), name = a.getAttribute("data-offer");
+      if (!sel) return;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text.indexOf(name) === 0) { sel.selectedIndex = i; break; }
+      }
+      setTimeout(function(){ var n = document.getElementById("f-nom"); if (n) n.focus({preventScroll:true}); }, 450);
+    });
+  });
+
+  // Formulaire → message WhatsApp prêt à envoyer
+  var form = document.getElementById("devis-form");
+  if (form) {
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var nom = form.nom.value.trim(), act = form.activite.value.trim(), offre = form.offre.value, msg = form.message.value.trim();
+      var note = document.getElementById("form-msg");
+      if (!nom || !act) {
+        note.textContent = "Merci d'indiquer votre nom et votre activité pour que le message soit complet.";
+        note.style.color = "#F2B705";
+        (!nom ? form.nom : form.activite).focus();
+        return;
+      }
+      var lignes = ["Bonjour Velpera, je souhaite un devis.", "Nom : " + nom, "Activité : " + act];
+      if (offre) lignes.push("Offre souhaitée : " + offre);
+      if (msg) lignes.push("Projet : " + msg);
+      var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lignes.join("\n"));
+      note.style.color = "";
+      note.textContent = "WhatsApp s'ouvre avec votre message : il ne reste plus qu'à appuyer sur Envoyer.";
+      window.open(url, "_blank", "noopener");
+    });
+  }
+})();
 </script>
 </body>
 </html>

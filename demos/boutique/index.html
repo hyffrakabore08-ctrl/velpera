@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nafa Store — Mode & accessoires africains à Ouagadougou | Maquette Velpera</title>
+<meta name="description" content="Maquette de démonstration Velpera : boutique en ligne à Ouagadougou. Catalogue, panier et commande envoyée sur WhatsApp.">
+<meta name="theme-color" content="#1B1F4B">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1B1F4B; --indigo-2:#141737; --cream:#F7F3EA; --cream-2:#EDE6D6; --coral:#E4572E; --teal:#1FA89B; --gold:#F2B705; --ink:#14162B; --muted:#6B6A78; --line:rgba(20,22,43,.12); --green:#25D366;
+  --fh:'Sora','Segoe UI',system-ui,Arial,sans-serif; --fb:'Inter','Segoe UI',system-ui,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--fh);font-weight:800;line-height:1.06;letter-spacing:-.025em;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+.demo-bar{background:var(--indigo);color:#E6E3F5;font-size:12.5px;padding:9px 16px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+.demo-bar b{color:var(--gold);font-weight:700;letter-spacing:.05em}
+.demo-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* header */
+.hd{position:sticky;top:0;z-index:60;background:rgba(247,243,234,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--indigo)}
+.logo .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--coral) 0 50%,var(--gold) 50% 100%);flex:none}
+.hd nav{display:flex;gap:24px;margin-left:auto;font-size:14.5px;font-weight:500;color:#3E3D58}
+.hd nav a:hover{color:var(--coral)}
+.cart-btn{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--indigo);color:var(--cream);border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px}
+.cart-btn:hover{background:var(--coral)}
+.cart-btn .count{background:var(--gold);color:var(--indigo);min-width:22px;height:22px;border-radius:999px;display:inline-grid;place-items:center;font-size:12px;font-weight:800;padding:0 5px}
+@media (max-width:860px){.hd nav{display:none}.hd-in{justify-content:space-between}}
+
+/* hero */
+.hero{padding:70px 0 64px;position:relative;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin-bottom:18px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--coral)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);color:var(--indigo)}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{margin-top:20px;color:#4C4B63;font-size:17.5px;max-width:480px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:#C8431D}
+.btn-line{border-color:rgba(27,31,75,.3);color:var(--indigo)}
+.btn-line:hover{border-color:var(--indigo);background:rgba(27,31,75,.06)}
+.btn-wa{background:var(--green);color:#06301A}
+.btn-wa:hover{background:#3BE07C}
+.hero-art{border-radius:24px;overflow:hidden;aspect-ratio:1/.86;box-shadow:0 40px 70px -40px rgba(27,31,75,.5)}
+.hero-art svg{width:100%;height:100%;display:block}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr;gap:32px}.hero-art{max-width:520px}}
+
+/* boutique */
+section{padding:74px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.sec-tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+h2{font-size:clamp(30px,3.6vw,44px);color:var(--indigo)}
+.sec-lead{margin-top:12px;color:var(--muted);max-width:540px;font-size:16.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{background:transparent;border:1px solid rgba(27,31,75,.2);color:#3E3D58;border-radius:999px;padding:9px 17px;font-size:13.5px;font-weight:600;transition:all .2s}
+.chip:hover{border-color:var(--coral);color:var(--coral)}
+.chip.active{background:var(--indigo);border-color:var(--indigo);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(27,31,75,.45)}
+.prod-art{aspect-ratio:4/3;position:relative;overflow:hidden}
+.prod-art svg{position:absolute;inset:0;width:100%;height:100%}
+.prod-cat{position:absolute;left:12px;top:12px;background:rgba(247,243,234,.92);color:var(--indigo);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.prod-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.prod h3{font-family:var(--fb);font-weight:700;font-size:16px;letter-spacing:0;line-height:1.35;color:var(--ink)}
+.prod .d{font-size:13px;color:var(--muted);margin-top:4px;flex:1}
+.prod .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.prod .p{font-family:var(--fh);font-weight:800;font-size:19px;color:var(--indigo);letter-spacing:-.02em}
+.prod .p small{font-family:var(--fb);font-weight:500;font-size:11px;color:var(--muted)}
+.add{background:var(--cream);border:1px solid rgba(27,31,75,.2);color:var(--indigo);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700;transition:all .2s}
+.add:hover{background:var(--indigo);border-color:var(--indigo);color:var(--cream)}
+.add.added{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+
+/* bande avantages */
+.perks{background:var(--indigo);color:#DCD9EE;padding:38px 0}
+.perks-in{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.perk{display:flex;gap:13px;align-items:flex-start}
+.perk .ic{width:40px;height:40px;border-radius:11px;background:rgba(242,183,5,.16);color:var(--gold);display:grid;place-items:center;flex:none}
+.perk .ic svg{width:20px;height:20px}
+.perk b{display:block;font-size:15px;color:#fff}
+.perk span{display:block;font-size:13px;color:#B4B1D0;margin-top:2px}
+@media (max-width:820px){.perks-in{grid-template-columns:1fr}}
+
+/* footer */
+footer{padding:40px 0 26px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft-b{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8A8996}
+.ft-b a{color:var(--coral);text-decoration:underline;font-weight:600}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(10,12,32,.6);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--cream);border-left:1px solid var(--line);z-index:90;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.drawer.on{transform:none}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dr-head h3{font-size:19px;color:var(--indigo)}
+.dr-close{background:transparent;border:1px solid var(--line);color:var(--indigo);width:36px;height:36px;border-radius:50%;font-size:17px;line-height:1}
+.dr-close:hover{border-color:var(--coral);color:var(--coral)}
+.dr-body{flex:1;overflow-y:auto;padding:14px 22px}
+.dr-empty{color:var(--muted);font-size:14.5px;padding:26px 0;text-align:center}
+.dr-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.dr-item .n{flex:1;font-size:14.5px;font-weight:600;line-height:1.3}
+.dr-item .n small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
+.qty{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px}
+.qty button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--indigo);font-size:16px;font-weight:700;line-height:1}
+.qty button:hover{background:rgba(228,87,46,.12);color:var(--coral)}
+.qty b{min-width:20px;text-align:center;font-size:13.5px}
+.dr-foot{padding:18px 22px 22px;border-top:1px solid var(--line);background:#fff}
+.dr-line{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+.dr-total{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 16px}
+.dr-total span{font-size:14px;color:#4C4B63}
+.dr-total b{font-family:var(--fh);font-weight:800;font-size:25px;color:var(--indigo);letter-spacing:-.02em}
+.dr-foot .btn{width:100%}
+.dr-note{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>MAQUETTE DE DÉMONSTRATION</b> · Nafa Store, boutique fictive — produits et prix d'exemple · <a href="../../index.html">Réalisé par Velpera →</a></div>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="Nafa Store"><span class="mark"></span>Nafa Store</a>
+    <nav aria-label="Navigation">
+      <a href="#boutique">La boutique</a>
+      <a href="#avantages">Livraison &amp; paiement</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-btn" id="open-cart" aria-label="Ouvrir le panier">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12H4.8z"/><path d="M9 7a3 3 0 016 0"/></svg>
+      Panier <span class="count" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">Mode &amp; accessoires · Ouagadougou</span>
+        <h1>Le style africain, <em>livré chez vous</em>.</h1>
+        <p>Pagnes wax, prêt-à-porter en Faso Dan Fani, sacs et accessoires faits par des artisans burkinabè. Commandez sur WhatsApp, payez par Mobile Money ou à la livraison.</p>
+        <div class="hero-btns">
+          <a class="btn btn-coral" href="#boutique">Découvrir la boutique</a>
+          <a class="btn btn-line" href="#avantages">Livraison &amp; paiement</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 480 420" preserveAspectRatio="xMidYMid slice">
+          <rect width="480" height="420" fill="#1B1F4B"/>
+          <circle cx="370" cy="80" r="70" fill="#F2B705"/>
+          <circle cx="370" cy="80" r="34" fill="#1B1F4B"/>
+          <path d="M0 300l80-80 80 80z" fill="#E4572E"/>
+          <path d="M110 420l95-95 95 95z" fill="#1FA89B"/>
+          <path d="M250 320l60-60 60 60z" fill="#F2B705"/>
+          <path d="M330 420l75-75 75 75z" fill="#E4572E"/>
+          <rect x="40" y="40" width="54" height="54" rx="12" fill="#1FA89B" transform="rotate(12 67 67)"/>
+          <g fill="#F7F3EA"><circle cx="40" cy="180" r="7"/><circle cx="64" cy="180" r="7"/><circle cx="88" cy="180" r="7"/><circle cx="112" cy="180" r="7"/><circle cx="136" cy="180" r="7"/><circle cx="160" cy="180" r="7"/></g>
+          <path d="M0 250c40-20 80-20 120 0s80 20 120 0 80-20 120 0 80 20 120 0" stroke="#F7F3EA" stroke-width="4" fill="none" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOUTIQUE -->
+  <section id="boutique" style="padding-top:34px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">La boutique</span>
+          <h2>Nos pièces du moment.</h2>
+          <p class="sec-lead">Ajoutez au panier, choisissez vos quantités : la commande complète part sur notre WhatsApp.</p>
+        </div>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="Catégories"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- AVANTAGES -->
+  <section class="perks" id="avantages" style="padding:38px 0">
+    <div class="wrap perks-in">
+      <div class="perk">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8l7-3v14M10 10l8-3v10M14 19h6v-6"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span>
+        <div><b>Livraison à Ouagadougou</b><span>1 500 FCFA — offerte dès 25 000 FCFA d'achat</span></div>
+      </div>
+      <div class="perk">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+        <div><b>Orange Money, Moov Money</b><span>ou paiement à la livraison</span></div>
+      </div>
+      <div class="perk">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-8.5 8.3 8.6 8.6 0 01-3.9-.9L3 21l1.9-4.7A8.3 8.3 0 013.5 11.5 8.4 8.4 0 0112 3.2a8.4 8.4 0 019 8.3z"/></svg></span>
+        <div><b>Commande sur WhatsApp</b><span>on confirme la disponibilité en quelques minutes</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a class="logo" href="#top" style="font-size:19px;margin-bottom:10px"><span class="mark" style="width:26px;height:26px"></span>Nafa Store</a>
+        <p style="max-width:340px">Mode et accessoires africains — Ouagadougou, Burkina Faso. Ouvert du lundi au samedi, 8 h – 19 h.</p>
+      </div>
+      <div>
+        <b style="color:var(--indigo)">Commander</b><br>
+        WhatsApp : +226 46 87 24 00<br>
+        velpera.contact@gmail.com
+      </div>
+    </div>
+    <div class="ft-b">
+      <span>© 2026 Nafa Store — boutique fictive créée pour la démonstration.</span>
+      <span>Maquette réalisée par <a href="../../index.html">Velpera</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- PANIER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
+  <div class="dr-head">
+    <h3>Votre panier</h3>
+    <button class="dr-close" id="close-cart" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="dr-body" id="dr-body"></div>
+  <div class="dr-foot">
+    <div class="dr-line"><span>Sous-total</span><span id="dr-sub">0 FCFA</span></div>
+    <div class="dr-line"><span>Livraison Ouagadougou</span><span id="dr-deliv">1 500 FCFA</span></div>
+    <div class="dr-total"><span>Total</span><b id="dr-total">0 FCFA</b></div>
+    <button class="btn btn-wa" id="dr-order" disabled>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4z"/></svg>
+      Commander sur WhatsApp
+    </button>
+    <p class="dr-note">Livraison offerte dès 25 000 FCFA d'achat.</p>
+  </div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "22646872400";
+  var CATS = [
+    {id:"tous", label:"Tout voir"},
+    {id:"pagnes", label:"Pagnes"},
+    {id:"pret", label:"Prêt-à-porter"},
+    {id:"sacs", label:"Sacs"},
+    {id:"accessoires", label:"Accessoires"}
+  ];
+  var PRODUITS = [
+    {id:"p1", cat:"pagnes", name:"Pagne wax premium — 6 yards", desc:"Coton wax haute densité, couleurs éclatantes. Idéal couture et cérémonies.", price:12000, motif:0, c:["#E4572E","#F2B705","#1FA89B","#1B1F4B"]},
+    {id:"p2", cat:"pret", name:"Robe en wax", desc:"Coupe ajustée, doublure coton, tailles S à XL. Confectionnée à Ouaga.", price:22000, motif:1, c:["#1FA89B","#F7F3EA","#E4572E","#1B1F4B"]},
+    {id:"p3", cat:"pret", name:"Chemise homme Faso Dan Fani", desc:"Tissu coton tissé au Burkina, col classique, coupe droite.", price:15000, motif:2, c:["#1B1F4B","#F7F3EA","#F2B705","#E4572E"]},
+    {id:"p4", cat:"pret", name:"Boubou brodé", desc:"Boubou ample en bazin riche, broderie main au col et aux manches.", price:28000, motif:0, c:["#F2B705","#1B1F4B","#F7F3EA","#E4572E"]},
+    {id:"p5", cat:"sacs", name:"Sac à main en wax", desc:"Sac structuré, doublure intérieure, bandoulière amovible.", price:9500, motif:1, c:["#E4572E","#F7F3EA","#1B1F4B","#F2B705"]},
+    {id:"p6", cat:"sacs", name:"Tote bag wax", desc:"Grand cabas renforcé pour le marché ou le bureau.", price:5000, motif:2, c:["#1FA89B","#F2B705","#1B1F4B","#F7F3EA"]},
+    {id:"p7", cat:"accessoires", name:"Foulard en soie", desc:"Foulard léger 90 × 90 cm, motifs géométriques inspirés du Faso.", price:4500, motif:0, c:["#1B1F4B","#F2B705","#1FA89B","#F7F3EA"]},
+    {id:"p8", cat:"accessoires", name:"Bracelet perles de Koro", desc:"Perles artisanales montées à la main, fermoir ajustable.", price:3500, motif:1, c:["#F2B705","#E4572E","#1B1F4B","#F7F3EA"]},
+    {id:"p9", cat:"accessoires", name:"Sandales en cuir", desc:"Cuir local, semelle cousue main, pointures 38 à 45.", price:8000, motif:2, c:["#E4572E","#1B1F4B","#F2B705","#F7F3EA"]}
+  ];
+
+  // Motifs wax générés en SVG (aucune image externe à télécharger)
+  function art(p, i){
+    var c = p.c, id = "m" + i;
+    var bg = c[0], a = c[1], b = c[2], d = c[3];
+    var s = '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">';
+    s += '<defs><pattern id="' + id + '" width="80" height="80" patternUnits="userSpaceOnUse">';
+    if (p.motif === 0) {
+      s += '<rect width="80" height="80" fill="' + bg + '"/><circle cx="40" cy="40" r="26" fill="' + a + '"/><circle cx="40" cy="40" r="12" fill="' + bg + '"/><circle cx="0" cy="0" r="16" fill="' + b + '"/><circle cx="80" cy="0" r="16" fill="' + b + '"/><circle cx="0" cy="80" r="16" fill="' + b + '"/><circle cx="80" cy="80" r="16" fill="' + b + '"/><circle cx="40" cy="40" r="4" fill="' + d + '"/>';
+    } else if (p.motif === 1) {
+      s += '<rect width="80" height="80" fill="' + bg + '"/><path d="M0 40l40-40 40 40-40 40z" fill="' + a + '"/><path d="M0 40l40-40 40 40-40 40z" fill="none" stroke="' + b + '" stroke-width="5" transform="translate(0 0)"/><circle cx="40" cy="40" r="10" fill="' + d + '"/><path d="M0 0h80v80H0z" fill="none" stroke="' + b + '" stroke-width="4" opacity=".5"/>';
+    } else {
+      s += '<rect width="80" height="80" fill="' + bg + '"/><path d="M0 20h80M0 60h80" stroke="' + a + '" stroke-width="10"/><path d="M0 40l20-14 20 14-20 14zM40 40l20-14 20 14-20 14z" fill="' + b + '"/><circle cx="20" cy="40" r="5" fill="' + d + '"/><circle cx="60" cy="40" r="5" fill="' + d + '"/>';
+    }
+    s += '</pattern></defs><rect width="400" height="300" fill="url(#' + id + ')"/></svg>';
+    return s;
+  }
+
+  var cart = {};
+  try { cart = JSON.parse(localStorage.getItem("nafa_cart") || "{}") || {}; } catch(e){ cart = {}; }
+  var active = "tous";
+  var grid = document.getElementById("grid"), filters = document.getElementById("filters");
+  var countEl = document.getElementById("cart-count");
+  var drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
+  var drBody = document.getElementById("dr-body"), drSub = document.getElementById("dr-sub"), drDeliv = document.getElementById("dr-deliv"), drTotal = document.getElementById("dr-total"), drOrder = document.getElementById("dr-order");
+  var fmt = function(n){ return n.toLocaleString("fr-FR") + " FCFA"; };
+  var byId = function(id){ for (var i=0;i<PRODUITS.length;i++) if (PRODUITS[i].id===id) return PRODUITS[i]; return null; };
+  var catLabel = function(id){ for (var i=0;i<CATS.length;i++) if (CATS[i].id===id) return CATS[i].label; return ""; };
+
+  function save(){ try { localStorage.setItem("nafa_cart", JSON.stringify(cart)); } catch(e){} }
+  function totalQty(){ var t=0; for (var k in cart) t += cart[k]; return t; }
+  function subTotal(){ var t=0; for (var k in cart) { var it = byId(k); if (it) t += it.price * cart[k]; } return t; }
+  function livraison(){ var s = subTotal(); return (s === 0 || s >= 25000) ? 0 : 1500; }
+
+  function renderFilters(){
+    filters.innerHTML = "";
+    CATS.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip" + (c.id === active ? " active" : "");
+      b.setAttribute("role","tab"); b.setAttribute("aria-selected", c.id === active ? "true" : "false");
+      b.textContent = c.label;
+      b.addEventListener("click", function(){ active = c.id; renderFilters(); renderGrid(); });
+      filters.appendChild(b);
+    });
+  }
+
+  function renderGrid(){
+    grid.innerHTML = "";
+    PRODUITS.forEach(function(p, i){
+      if (active !== "tous" && p.cat !== active) return;
+      var inCart = cart[p.id] || 0;
+      var card = document.createElement("article");
+      card.className = "prod";
+      card.innerHTML =
+        '<div class="prod-art">' + art(p, i) + '<span class="prod-cat">' + catLabel(p.cat) + '</span></div>' +
+        '<div class="prod-body">' +
+          '<h3>' + p.name + '</h3>' +
+          '<p class="d">' + p.desc + '</p>' +
+          '<div class="row"><span class="p">' + fmt(p.price) + '</span>' +
+          '<button class="add' + (inCart ? ' added' : '') + '" type="button">' + (inCart ? 'Ajouté ×' + inCart : '+ Ajouter') + '</button></div>' +
+        '</div>';
+      card.querySelector(".add").addEventListener("click", function(){
+        cart[p.id] = (cart[p.id] || 0) + 1;
+        save(); renderGrid(); renderCart(); openCart();
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function renderCart(){
+    countEl.textContent = totalQty();
+    var keys = Object.keys(cart).filter(function(k){ return cart[k] > 0 && byId(k); });
+    if (!keys.length) {
+      drBody.innerHTML = '<p class="dr-empty">Votre panier est vide.<br>Ajoutez une pièce depuis la boutique.</p>';
+      drOrder.disabled = true;
+    } else {
+      drBody.innerHTML = "";
+      keys.forEach(function(k){
+        var it = byId(k), q = cart[k];
+        var row = document.createElement("div");
+        row.className = "dr-item";
+        row.innerHTML = '<div class="n">' + it.name + '<small>' + fmt(it.price) + ' × ' + q + '</small></div>' +
+          '<div class="qty"><button type="button" data-act="minus" aria-label="Retirer un">−</button><b>' + q + '</b><button type="button" data-act="plus" aria-label="Ajouter un">+</button></div>';
+        row.querySelector('[data-act="minus"]').addEventListener("click", function(){ cart[k]--; if (cart[k] <= 0) delete cart[k]; save(); renderCart(); renderGrid(); });
+        row.querySelector('[data-act="plus"]').addEventListener("click", function(){ cart[k]++; save(); renderCart(); renderGrid(); });
+        drBody.appendChild(row);
+      });
+      drOrder.disabled = false;
+    }
+    var s = subTotal(), l = livraison();
+    drSub.textContent = fmt(s);
+    drDeliv.textContent = l === 0 ? "Offerte" : fmt(l);
+    drTotal.textContent = fmt(s + l);
+  }
+
+  function openCart(){ drawer.classList.add("on"); overlay.classList.add("on"); drawer.setAttribute("aria-hidden","false"); }
+  function closeCart(){ drawer.classList.remove("on"); overlay.classList.remove("on"); drawer.setAttribute("aria-hidden","true"); }
+  document.getElementById("open-cart").addEventListener("click", openCart);
+  document.getElementById("close-cart").addEventListener("click", closeCart);
+  overlay.addEventListener("click", closeCart);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeCart(); });
+
+  drOrder.addEventListener("click", function(){
+    var keys = Object.keys(cart).filter(function(k){ return cart[k] > 0 && byId(k); });
+    if (!keys.length) return;
+    var lines = ["[Démo Velpera] Nouvelle commande — Nafa Store", ""];
+    keys.forEach(function(k){ var it = byId(k); lines.push("• " + it.name + " × " + cart[k] + " — " + fmt(it.price * cart[k])); });
+    var s = subTotal(), l = livraison();
+    lines.push("", "Sous-total : " + fmt(s), "Livraison : " + (l === 0 ? "offerte" : fmt(l)), "Total : " + fmt(s + l));
+    lines.push("", "Merci de me confirmer la disponibilité et le mode de paiement.");
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+  });
+
+  renderFilters(); renderGrid(); renderCart();
+})();
+</script>
+</body>
+</html>
