@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maquis Le Baobab — Grillades & spécialités burkinabè | Maquette Velpera</title>
-<meta name="description" content="Maquette de démonstration Velpera : maquis-restaurant à Ouagadougou. Menu, commande et réservation envoyées sur WhatsApp.">
+<title>Exemple de site pour restaurant — Maquette Velpera (démonstration)</title>
+<meta name="description" content="Exemple de site pour restaurant réalisé par Velpera : menu, commande et réservation envoyées sur WhatsApp. Aucun établissement réel.">
 <meta name="theme-color" content="#14100C">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,11 +150,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 26px;color:var(--muted);f
 </head>
 <body>
 
-<div class="demo-bar"><b>MAQUETTE DE DÉMONSTRATION</b> · Maquis Le Baobab, restaurant fictif — prix et coordonnées d'exemple · <a href="../../index.html">Réalisé par Velpera →</a></div>
+<div class="demo-bar"><b>EXEMPLE DE SITE — DÉMONSTRATION</b> · Modèle pour restaurant / maquis : aucun établissement réel, prix d'exemple · <a href="../../index.html">Réalisé par Velpera →</a></div>
 
 <header class="hd">
   <div class="wrap hd-in">
-    <a class="logo" href="#top" aria-label="Maquis Le Baobab"><span class="dot"></span>Le Baobab</a>
+    <a class="logo" href="#top" aria-label="Exemple de site pour restaurant"><span class="dot"></span>Exemple · Restaurant</a>
     <nav aria-label="Navigation">
       <a href="#menu">Menu</a>
       <a href="#reserver">Réserver une table</a>
@@ -172,7 +172,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 26px;color:var(--muted);f
   <section class="hero" style="padding-top:80px">
     <div class="wrap hero-in">
       <div>
-        <span class="kicker">Maquis · Grillades · Ouagadougou</span>
+        <span class="kicker">Exemple de site · Restaurant · Ouagadougou</span>
         <h1>Le goût du Faso, <em>droit devant</em> vous.</h1>
         <p>Poulet bicyclette grillé au feu de bois, riz gras, alloco, jus de bissap maison. Sur place, à emporter ou livré — la commande part directement sur notre WhatsApp.</p>
         <div class="hero-btns">
@@ -218,7 +218,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 26px;color:var(--muted);f
         <p>Dites-nous quand et pour combien de personnes : on vous réserve la table et on vous confirme sur WhatsApp en quelques minutes.</p>
         <ul class="info-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ouvert tous les jours, de 11 h à 23 h</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Avenue Kwame N'Krumah, Ouagadougou (adresse fictive)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Ouagadougou — adresse d'exemple</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Orange Money, Moov Money, espèces ou à la livraison</li>
         </ul>
       </div>
@@ -248,8 +248,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 26px;color:var(--muted);f
   <div class="wrap">
     <div class="ft">
       <div>
-        <a class="logo" href="#top" style="font-size:19px;margin-bottom:10px"><span class="dot" style="width:24px;height:24px"></span>Le Baobab</a>
-        <p style="max-width:340px">Maquis-restaurant — grillades, plats du terroir et boissons fraîches. Ouvert 7 j/7, de 11 h à 23 h.</p>
+        <a class="logo" href="#top" style="font-size:19px;margin-bottom:10px"><span class="dot" style="width:24px;height:24px"></span>Exemple · Restaurant</a>
+        <p style="max-width:340px">Exemple de site pour restaurant — grillades, plats du terroir et boissons fraîches. Aucun établissement réel : contenu et prix d'exemple.</p>
       </div>
       <div>
         <b style="color:var(--cream)">Commander</b><br>
@@ -258,7 +258,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 26px;color:var(--muted);f
       </div>
     </div>
     <div class="ft-b">
-      <span>© 2026 Maquis Le Baobab — établissement fictif créé pour la démonstration.</span>
+      <span>© 2026 Exemple de site pour restaurant — maquette de démonstration Velpera. Aucun établissement réel.</span>
       <span>Maquette réalisée par <a href="../../index.html">Velpera</a></span>
     </div>
   </div>
@@ -329,7 +329,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 26px;color:var(--muted);f
   };
 
   var cart = {};
-  try { cart = JSON.parse(localStorage.getItem("baobab_cart") || "{}") || {}; } catch(e){ cart = {}; }
+  try { cart = JSON.parse(localStorage.getItem("demo_restaurant_cart") || "{}") || {}; } catch(e){ cart = {}; }
   var active = "grillades";
 
   var grid = document.getElementById("menu-grid"), tabs = document.getElementById("tabs");
@@ -339,7 +339,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 26px;color:var(--muted);f
   var fmt = function(n){ return n.toLocaleString("fr-FR") + " FCFA"; };
   var byId = function(id){ for (var i=0;i<MENU.length;i++) if (MENU[i].id===id) return MENU[i]; return null; };
 
-  function save(){ try { localStorage.setItem("baobab_cart", JSON.stringify(cart)); } catch(e){} }
+  function save(){ try { localStorage.setItem("demo_restaurant_cart", JSON.stringify(cart)); } catch(e){} }
   function totalQty(){ var t=0; for (var k in cart) t += cart[k]; return t; }
   function subTotal(){ var t=0; for (var k in cart) { var it = byId(k); if (it) t += it.price * cart[k]; } return t; }
   function delivery(){ var s = subTotal(); return (s === 0 || s >= 15000) ? 0 : 1000; }
@@ -415,7 +415,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 26px;color:var(--muted);f
   drOrder.addEventListener("click", function(){
     var keys = Object.keys(cart).filter(function(k){ return cart[k] > 0 && byId(k); });
     if (!keys.length) return;
-    var lines = ["[Démo Velpera] Nouvelle commande — Maquis Le Baobab", ""];
+    var lines = ["[Démo Velpera] Nouvelle commande — exemple restaurant", ""];
     keys.forEach(function(k){ var it = byId(k); lines.push("• " + it.name + " × " + cart[k] + " — " + fmt(it.price * cart[k])); });
     var s = subTotal(), d = delivery();
     lines.push("", "Sous-total : " + fmt(s), "Livraison : " + (d === 0 ? "offerte" : fmt(d)), "Total : " + fmt(s + d));
@@ -435,7 +435,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 26px;color:var(--muted);f
     var d = new Date(tdate.value + "T00:00:00");
     var dateFr = d.toLocaleDateString("fr-FR", {weekday:"long", day:"2-digit", month:"long", year:"numeric"});
     var lines = [
-      "[Démo Velpera] Réservation de table — Maquis Le Baobab",
+      "[Démo Velpera] Réservation de table — exemple restaurant",
       "Nom : " + nom,
       "Personnes : " + document.getElementById("t-pers").value,
       "Date : " + dateFr,

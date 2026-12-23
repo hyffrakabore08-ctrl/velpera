@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velpera — Création de sites web & applications à Ouagadougou</title>
-<meta name="description" content="Velpera conçoit des sites vitrines, boutiques en ligne et applications sur mesure pour les commerces du Burkina Faso. À partir de 75 000 FCFA, livrés en 7 jours, pensés pour le mobile et WhatsApp.">
+<meta name="description" content="Velpera conçoit des sites vitrines, boutiques en ligne et applications sur mesure pour les commerces du Burkina Faso. À partir de 37 500 FCFA (offre de lancement : −50 % pour les 10 premiers clients), livrés en 7 jours, pensés pour le mobile et WhatsApp.">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:title" content="Velpera — Des sites qui travaillent pour vous">
-<meta property="og:description" content="Sites vitrines, boutiques en ligne et applications sur mesure à Ouagadougou. À partir de 75 000 FCFA. Livraison en 7 jours.">
+<meta property="og:description" content="Sites vitrines, boutiques en ligne et applications sur mesure à Ouagadougou. À partir de 37 500 FCFA. Livraison en 7 jours.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +33,9 @@ button{font:inherit;cursor:pointer}
 h1,h2,h3,h4{font-family:var(--font-h);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
 p{margin:0}
 .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.promo-bar{background:var(--gold);color:var(--ink);font-size:13px;font-weight:500;text-align:center;padding:9px 16px;line-height:1.4}
+.promo-bar b{font-weight:800;letter-spacing:.03em}
+.promo-bar a{font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px;z-index:999;font-weight:600}
 .skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
@@ -154,6 +157,7 @@ p{margin:0}
 .offer h3{font-size:20px;letter-spacing:-.01em}
 .offer .desc{color:#A9A598;font-size:14px;margin-top:8px;min-height:44px}
 .offer .price{font-family:var(--font-h);font-weight:800;font-size:34px;letter-spacing:-.03em;margin:18px 0 4px;line-height:1}
+.offer .price .old{display:inline-block;font-family:var(--font-b);font-weight:500;font-size:15px;color:#8E8A80;text-decoration:line-through;margin-right:9px;letter-spacing:0;vertical-align:middle}
 .offer .price small{font-family:var(--font-b);font-weight:500;font-size:13px;color:#9C988C;letter-spacing:0;margin-left:6px}
 .offer .price-note{font-size:12.5px;color:#8E8A80;min-height:18px}
 .offer ul{list-style:none;padding:0;margin:20px 0 26px;display:flex;flex-direction:column;gap:9px;font-size:14px;color:#D5D1C6;flex:1}
@@ -201,6 +205,9 @@ p{margin:0}
 .work-link svg{width:15px;height:15px;transition:transform .2s}
 .work:hover .work-link{color:var(--gold)}
 .work:hover .work-link svg{transform:translateX(4px)}
+.promo-note{display:flex;gap:10px;align-items:flex-start;margin-top:18px;background:rgba(242,183,5,.09);border:1px solid rgba(242,183,5,.35);border-radius:var(--r-sm);padding:16px 18px;font-size:14px;color:#E4DFD2;max-width:900px}
+.promo-note svg{width:17px;height:17px;color:var(--gold);flex:none;margin-top:3px}
+.promo-note b{color:var(--gold)}
 .works-note{margin-top:22px;font-size:13px;color:#8E8A80;display:flex;gap:9px;align-items:flex-start}
 .works-note svg{width:15px;height:15px;color:var(--gold);flex:none;margin-top:3px}
 @media (max-width:900px){.works{grid-template-columns:1fr;max-width:480px}}
@@ -284,6 +291,8 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 
+<div class="promo-bar"><b>OFFRE DE LANCEMENT</b> — −50 % sur toutes les créations pour les 10 premiers clients · <a href="#offres">Voir les tarifs</a></div>
+
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="#top" aria-label="Velpera — accueil">
@@ -310,7 +319,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
       <div>
         <span class="eyebrow">Studio web · Ouagadougou</span>
         <h1>Des sites qui <em>travaillent</em> pour vous.</h1>
-        <p class="lead">Velpera conçoit des sites vitrines, boutiques en ligne et applications sur mesure pour les commerces burkinabè. Rapides, pensés pour le mobile et WhatsApp, livrés en 7 jours.</p>
+        <p class="lead">Velpera conçoit des sites vitrines, boutiques en ligne et applications sur mesure pour les commerces burkinabè. Rapides, pensés pour le mobile et WhatsApp, livrés en 7 jours. <strong style="color:#F2B705;font-weight:600">−50 % pour les 10 premiers clients.</strong></p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#contact">Demander un devis gratuit
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -318,7 +327,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
           <a class="btn btn-ghost" href="#realisations">Voir les maquettes</a>
         </div>
         <ul class="trust">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>À partir de 75 000 FCFA</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>Dès 37 500 FCFA (lancement)</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Livraison en 7 jours</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Orange Money · Moov Money</li>
         </ul>
@@ -327,7 +336,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
       <div class="mock-wrap" aria-hidden="true">
         <div class="mock">
           <div class="mock-bar"><i></i><i></i><i></i>
-            <span class="mock-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>residence-sya.velpera.bf</span>
+            <span class="mock-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>votre-hotel.velpera.bf</span>
           </div>
           <div class="mock-body">
             <div class="mock-hero">
@@ -341,8 +350,8 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
                 <g stroke="#5C2E0C" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M236 212v-64M236 148l-16-14M236 148l16-14M236 160l-22-4M236 160l22-4"/></g>
               </svg>
               <div class="mock-hero-txt">
-                <div class="mock-kicker">Résidence · Ouaga 2000</div>
-                <strong>Résidence Sya</strong>
+                <div class="mock-kicker">Exemple de site · Hôtel</div>
+                <strong>Votre hôtel</strong>
                 <span class="mock-pill">Réserver sur WhatsApp</span>
               </div>
             </div>
@@ -379,15 +388,15 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
       <div class="sec-head reveal">
         <span class="sec-tag">Offres &amp; tarifs</span>
         <h2>Des prix clairs, affichés d'avance.</h2>
-        <p>Pas de devis surprise. Choisissez une formule, on l'adapte à votre commerce. Acompte de 50 % à la commande, solde à la mise en ligne.</p>
+        <p>Pas de devis surprise. Choisissez une formule, on l'adapte à votre commerce. <strong style="color:#F2B705;font-weight:600">Offre de lancement : −50 % sur les offres 1 à 6 pour les 10 premiers clients</strong> (prix barré = tarif normal). Acompte de 50 % à la commande, solde à la mise en ligne.</p>
       </div>
 
       <div class="offers">
         <article class="offer reveal">
           <h3>Vitrine Essentiel</h3>
           <p class="desc">Une page complète pour présenter votre commerce et recevoir vos premiers messages.</p>
-          <div class="price">75 000<small>FCFA</small></div>
-          <div class="price-note">Paiement en 2 fois possible</div>
+          <div class="price"><span class="old">75 000</span>37 500<small>FCFA</small></div>
+          <div class="price-note">Prix de lancement · au lieu de 75 000</div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Page unique : accueil, services, galerie, contact</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Design mobile-first, léger pour la 3G</li>
@@ -400,8 +409,8 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
         <article class="offer reveal">
           <h3>Vitrine Pro</h3>
           <p class="desc">Un site complet en plusieurs pages pour inspirer confiance et être trouvé sur Google.</p>
-          <div class="price">150 000<small>FCFA</small></div>
-          <div class="price-note">Le choix des commerces établis</div>
+          <div class="price"><span class="old">150 000</span>75 000<small>FCFA</small></div>
+          <div class="price-note">Prix de lancement · au lieu de 150 000</div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>3 à 5 pages : Accueil, Services, À propos, Galerie, Contact</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Optimisation de base pour Google (titre, description, vitesse)</li>
@@ -412,11 +421,11 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
         </article>
 
         <article class="offer hot reveal">
-          <span class="offer-flag">Le plus choisi</span>
+          <span class="offer-flag">Le plus complet</span>
           <h3>Pack Présence Locale</h3>
           <p class="desc">Votre site, votre fiche Google et WhatsApp Business, configurés ensemble.</p>
-          <div class="price">250 000<small>FCFA</small></div>
-          <div class="price-note">Tout pour être trouvé et contacté</div>
+          <div class="price"><span class="old">250 000</span>125 000<small>FCFA</small></div>
+          <div class="price-note">Prix de lancement · au lieu de 250 000</div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tout le contenu de Vitrine Pro</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Création de votre fiche Google Business</li>
@@ -429,8 +438,8 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
         <article class="offer reveal">
           <h3>Réservation / Commande</h3>
           <p class="desc">Vos clients réservent une chambre, une table ou un créneau, et vous recevez tout sur WhatsApp.</p>
-          <div class="price">350 000<small>FCFA</small></div>
-          <div class="price-note">Hôtels, résidences, restaurants, cabinets</div>
+          <div class="price"><span class="old">350 000</span>175 000<small>FCFA</small></div>
+          <div class="price-note">Prix de lancement · au lieu de 350 000</div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tout le Pack Présence Locale</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Module de réservation avec calcul du séjour</li>
@@ -443,8 +452,8 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
         <article class="offer reveal">
           <h3>Boutique en ligne</h3>
           <p class="desc">Votre catalogue, votre panier, vos commandes sur WhatsApp et le Mobile Money.</p>
-          <div class="price">500 000<small>FCFA</small></div>
-          <div class="price-note">Pour vendre au-delà de votre quartier</div>
+          <div class="price"><span class="old">500 000</span>250 000<small>FCFA</small></div>
+          <div class="price-note">Prix de lancement · au lieu de 500 000</div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Catalogue produits avec photos, prix et catégories</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Panier et commande envoyée sur WhatsApp</li>
@@ -457,8 +466,8 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
         <article class="offer reveal">
           <h3>Application sur mesure</h3>
           <p class="desc">Un outil qui répond à un besoin précis : gestion, prise de rendez-vous, espace client.</p>
-          <div class="price">dès 750 000<small>FCFA</small></div>
-          <div class="price-note">Devis sur cahier des charges</div>
+          <div class="price"><span class="old">dès 750 000</span>dès 375 000<small>FCFA</small></div>
+          <div class="price-note">Prix de lancement · au lieu de 750 000</div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Atelier de cadrage avec vous</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Développement par lots validés ensemble</li>
@@ -483,6 +492,10 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
           <div><b>50 % à la commande, 50 % à la livraison</b><span>Orange Money, Moov Money, espèces ou virement.</span></div>
         </div>
       </div>
+      <p class="promo-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span><b>Offre de lancement :</b> les 10 premiers clients bénéficient de 50 % de réduction sur les offres 1 à 6. Le domaine et l'hébergement (20 000 FCFA/an) et la maintenance (10 000 / 15 000 / 20 000 FCFA/mois) ne sont pas remisés : ce sont des frais réels.</span>
+      </p>
     </div>
   </section>
 
@@ -552,8 +565,8 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
     <div class="container">
       <div class="sec-head reveal">
         <span class="sec-tag">Maquettes de référence</span>
-        <h2>Trois métiers, trois sites qui fonctionnent vraiment.</h2>
-        <p>Ouvrez-les, cliquez, réservez, commandez : ce ne sont pas des images, ce sont de vraies pages. Chaque démo est fournie avec ses coordonnées fictives.</p>
+        <h2>Trois exemples de sites qui fonctionnent vraiment.</h2>
+        <p>Ouvrez-les, cliquez, réservez, commandez : ce ne sont pas des images, ce sont de vraies pages. Ce sont des modèles anonymes, sans nom d'entreprise réel.</p>
       </div>
 
       <div class="works">
@@ -565,13 +578,13 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
               <circle cx="316" cy="46" r="26" fill="#FFE8B8"/>
               <g fill="#8E4A1C"><path d="M40 186v-62a24 24 0 0148 0v62z"/><path d="M108 186v-44a18 18 0 0136 0v44z"/><path d="M214 186v-70a26 26 0 0152 0v70z"/><path d="M288 186v-40a18 18 0 0136 0v40z"/></g>
               <g fill="#F6D9A8"><path d="M50 186v-52a14 14 0 0128 0v52z"/><path d="M117 186v-36a9 9 0 0118 0v36z"/><path d="M224 186v-60a16 16 0 0132 0v60z"/><path d="M297 186v-32a9 9 0 0118 0v32z"/></g>
-              <text x="26" y="40" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="22" fill="#3A1C08">Résidence Sya</text>
+              <text x="26" y="40" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="22" fill="#3A1C08">Exemple · Hôtel</text>
               <text x="26" y="60" font-family="Inter,Arial,sans-serif" font-size="11" fill="#5C2E0C" letter-spacing="1.6">HÔTEL · OUAGADOUGOU</text>
             </svg>
           </div>
           <div class="work-body">
-            <span class="work-tag">Démo 01 — Hôtellerie</span>
-            <h3>Résidence Sya</h3>
+            <span class="work-tag">Exemple 01 — Hôtellerie</span>
+            <h3>Site d'hôtel</h3>
             <p>Chambres, tarifs, services et réservation avec calcul du séjour envoyé directement sur WhatsApp.</p>
             <a class="work-link" href="demos/hotel/index.html">Ouvrir la maquette <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
@@ -583,15 +596,15 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
               <rect width="400" height="186" fill="#16110D"/>
               <circle cx="330" cy="150" r="120" fill="#C1440E" opacity=".55"/>
               <circle cx="60" cy="20" r="80" fill="#F2B705" opacity=".18"/>
-              <text x="26" y="86" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="34" fill="#F5F2EA">Le Baobab</text>
+              <text x="26" y="86" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="30" fill="#F5F2EA">Exemple · Resto</text>
               <text x="26" y="114" font-family="Inter,Arial,sans-serif" font-size="12" fill="#F2B705" letter-spacing="2.2">MAQUIS · GRILLADES · OUAGA</text>
               <rect x="26" y="132" width="104" height="28" rx="14" fill="#F2B705"/>
               <text x="46" y="150" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="11" fill="#16110D">Commander</text>
             </svg>
           </div>
           <div class="work-body">
-            <span class="work-tag">Démo 02 — Restauration</span>
-            <h3>Maquis Le Baobab</h3>
+            <span class="work-tag">Exemple 02 — Restauration</span>
+            <h3>Site de restaurant</h3>
             <p>Menu par catégories, panier réel, commande et réservation de table envoyées sur WhatsApp.</p>
             <a class="work-link" href="demos/restaurant/index.html">Ouvrir la maquette <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
@@ -605,13 +618,13 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
                 <path d="M0 140l60-60 60 60z" fill="#E4572E"/><path d="M80 186l70-70 70 70z" fill="#F2B705"/><path d="M190 120l50-50 50 50z" fill="#2EC4B6"/><path d="M260 186l60-60 60 60z" fill="#E4572E"/>
                 <circle cx="330" cy="46" r="20" fill="#F2B705"/><rect x="30" y="40" width="36" height="36" rx="6" fill="#2EC4B6" transform="rotate(12 48 58)"/>
               </g>
-              <text x="26" y="34" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="24" fill="#F5F2EA">Nafa Store</text>
+              <text x="26" y="34" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="22" fill="#F5F2EA">Exemple · Boutique</text>
               <text x="26" y="52" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="#C9C6F0" letter-spacing="2">MODE &amp; ACCESSOIRES</text>
             </svg>
           </div>
           <div class="work-body">
-            <span class="work-tag">Démo 03 — E-commerce</span>
-            <h3>Nafa Store</h3>
+            <span class="work-tag">Exemple 03 — E-commerce</span>
+            <h3>Boutique en ligne</h3>
             <p>Catalogue filtrable, panier, quantités et commande complète envoyée sur WhatsApp.</p>
             <a class="work-link" href="demos/boutique/index.html">Ouvrir la maquette <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
@@ -620,7 +633,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
 
       <p class="works-note reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        Maquettes de démonstration : les noms, prix et coordonnées sont fictifs. Toutes les fonctions (réservation, panier, envoi WhatsApp) sont opérationnelles — les messages arrivent sur notre WhatsApp pour la démonstration.
+        Exemples anonymes : aucun nom d'entreprise réel n'est utilisé, les prix et coordonnées affichés sont des exemples. Toutes les fonctions (réservation, panier, envoi WhatsApp) sont opérationnelles — les messages arrivent sur notre WhatsApp pour la démonstration.
       </p>
     </div>
   </section>
@@ -683,7 +696,7 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
       <div class="faq reveal">
         <details>
           <summary>Combien coûte un site avec Velpera ? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <p>Une page complète coûte 75 000 FCFA. Un site vitrine de 3 à 5 pages, 150 000 FCFA. Le pack avec fiche Google et WhatsApp Business, 250 000 FCFA. Une boutique en ligne, 500 000 FCFA. Le domaine et l'hébergement coûtent 20 000 FCFA par an — ou rien si vous choisissez un sous-domaine Velpera.</p>
+          <p>Pendant l'offre de lancement (−50 % pour les 10 premiers clients) : une page complète coûte 37 500 FCFA au lieu de 75 000, un site vitrine de 3 à 5 pages 75 000 au lieu de 150 000, le pack avec fiche Google et WhatsApp Business 125 000 au lieu de 250 000, une boutique en ligne 250 000 au lieu de 500 000. Le domaine et l'hébergement coûtent 20 000 FCFA par an — ou rien si vous choisissez un sous-domaine gratuit.</p>
         </details>
         <details>
           <summary>Je n'ai pas de nom de domaine, est-ce obligatoire ? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -757,12 +770,12 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
           <label for="f-offre">Offre qui vous intéresse</label>
           <select id="f-offre" name="offre">
             <option value="">Je ne sais pas encore, conseillez-moi</option>
-            <option>Vitrine Essentiel — 75 000 FCFA</option>
-            <option>Vitrine Pro — 150 000 FCFA</option>
-            <option>Pack Présence Locale — 250 000 FCFA</option>
-            <option>Réservation / Commande — 350 000 FCFA</option>
-            <option>Boutique en ligne — 500 000 FCFA</option>
-            <option>Application sur mesure — à partir de 750 000 FCFA</option>
+            <option>Vitrine Essentiel — 37 500 FCFA (au lieu de 75 000)</option>
+            <option>Vitrine Pro — 75 000 FCFA (au lieu de 150 000)</option>
+            <option>Pack Présence Locale — 125 000 FCFA (au lieu de 250 000)</option>
+            <option>Réservation / Commande — 175 000 FCFA (au lieu de 350 000)</option>
+            <option>Boutique en ligne — 250 000 FCFA (au lieu de 500 000)</option>
+            <option>Application sur mesure — à partir de 375 000 FCFA (au lieu de 750 000)</option>
           </select>
         </div>
         <div class="field">
@@ -796,9 +809,9 @@ footer{border-top:1px solid var(--line);background:#08090b;padding:56px 0 30px}
       </div>
       <div class="foot-col">
         <h4>Maquettes</h4>
-        <a href="demos/hotel/index.html">Résidence Sya — hôtel</a>
-        <a href="demos/restaurant/index.html">Maquis Le Baobab</a>
-        <a href="demos/boutique/index.html">Nafa Store — boutique</a>
+        <a href="demos/hotel/index.html">Exemple — site d'hôtel</a>
+        <a href="demos/restaurant/index.html">Exemple — site de restaurant</a>
+        <a href="demos/boutique/index.html">Exemple — boutique en ligne</a>
       </div>
       <div class="foot-col">
         <h4>Contact</h4>

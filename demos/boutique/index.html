@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nafa Store — Mode & accessoires africains à Ouagadougou | Maquette Velpera</title>
-<meta name="description" content="Maquette de démonstration Velpera : boutique en ligne à Ouagadougou. Catalogue, panier et commande envoyée sur WhatsApp.">
+<title>Exemple de site pour boutique — Maquette Velpera (démonstration)</title>
+<meta name="description" content="Exemple de site pour boutique en ligne réalisé par Velpera : catalogue, panier et commande envoyée sur WhatsApp. Aucune entreprise réelle.">
 <meta name="theme-color" content="#1B1F4B">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,11 +135,11 @@ footer{padding:40px 0 26px;color:var(--muted);font-size:14px;border-top:1px soli
 </head>
 <body>
 
-<div class="demo-bar"><b>MAQUETTE DE DÉMONSTRATION</b> · Nafa Store, boutique fictive — produits et prix d'exemple · <a href="../../index.html">Réalisé par Velpera →</a></div>
+<div class="demo-bar"><b>EXEMPLE DE SITE — DÉMONSTRATION</b> · Modèle pour boutique en ligne : aucune entreprise réelle, produits et prix d'exemple · <a href="../../index.html">Réalisé par Velpera →</a></div>
 
 <header class="hd">
   <div class="wrap hd-in">
-    <a class="logo" href="#top" aria-label="Nafa Store"><span class="mark"></span>Nafa Store</a>
+    <a class="logo" href="#top" aria-label="Exemple de site pour boutique"><span class="mark"></span>Exemple · Boutique</a>
     <nav aria-label="Navigation">
       <a href="#boutique">La boutique</a>
       <a href="#avantages">Livraison &amp; paiement</a>
@@ -157,7 +157,7 @@ footer{padding:40px 0 26px;color:var(--muted);font-size:14px;border-top:1px soli
   <section class="hero">
     <div class="wrap hero-in">
       <div>
-        <span class="kicker">Mode &amp; accessoires · Ouagadougou</span>
+        <span class="kicker">Exemple de site · Boutique · Ouagadougou</span>
         <h1>Le style africain, <em>livré chez vous</em>.</h1>
         <p>Pagnes wax, prêt-à-porter en Faso Dan Fani, sacs et accessoires faits par des artisans burkinabè. Commandez sur WhatsApp, payez par Mobile Money ou à la livraison.</p>
         <div class="hero-btns">
@@ -220,17 +220,17 @@ footer{padding:40px 0 26px;color:var(--muted);font-size:14px;border-top:1px soli
   <div class="wrap">
     <div class="ft">
       <div>
-        <a class="logo" href="#top" style="font-size:19px;margin-bottom:10px"><span class="mark" style="width:26px;height:26px"></span>Nafa Store</a>
-        <p style="max-width:340px">Mode et accessoires africains — Ouagadougou, Burkina Faso. Ouvert du lundi au samedi, 8 h – 19 h.</p>
+        <a class="logo" href="#top" style="font-size:19px;margin-bottom:10px"><span class="mark" style="width:26px;height:26px"></span>Exemple · Boutique</a>
+        <p style="max-width:340px">Exemple de site pour boutique en ligne — Ouagadougou, Burkina Faso. Aucune entreprise réelle : produits et prix d'exemple.</p>
       </div>
       <div>
         <b style="color:var(--indigo)">Commander</b><br>
-        WhatsApp : +226 46 87 24 00<br>
-        velpera.contact@gmail.com
+        WhatsApp (démo Velpera) : +226 46 87 24 00<br>
+        Coordonnées d'exemple
       </div>
     </div>
     <div class="ft-b">
-      <span>© 2026 Nafa Store — boutique fictive créée pour la démonstration.</span>
+      <span>© 2026 Exemple de site pour boutique — maquette de démonstration Velpera. Aucune entreprise réelle.</span>
       <span>Maquette réalisée par <a href="../../index.html">Velpera</a></span>
     </div>
   </div>
@@ -297,7 +297,7 @@ footer{padding:40px 0 26px;color:var(--muted);font-size:14px;border-top:1px soli
   }
 
   var cart = {};
-  try { cart = JSON.parse(localStorage.getItem("nafa_cart") || "{}") || {}; } catch(e){ cart = {}; }
+  try { cart = JSON.parse(localStorage.getItem("demo_boutique_cart") || "{}") || {}; } catch(e){ cart = {}; }
   var active = "tous";
   var grid = document.getElementById("grid"), filters = document.getElementById("filters");
   var countEl = document.getElementById("cart-count");
@@ -307,7 +307,7 @@ footer{padding:40px 0 26px;color:var(--muted);font-size:14px;border-top:1px soli
   var byId = function(id){ for (var i=0;i<PRODUITS.length;i++) if (PRODUITS[i].id===id) return PRODUITS[i]; return null; };
   var catLabel = function(id){ for (var i=0;i<CATS.length;i++) if (CATS[i].id===id) return CATS[i].label; return ""; };
 
-  function save(){ try { localStorage.setItem("nafa_cart", JSON.stringify(cart)); } catch(e){} }
+  function save(){ try { localStorage.setItem("demo_boutique_cart", JSON.stringify(cart)); } catch(e){} }
   function totalQty(){ var t=0; for (var k in cart) t += cart[k]; return t; }
   function subTotal(){ var t=0; for (var k in cart) { var it = byId(k); if (it) t += it.price * cart[k]; } return t; }
   function livraison(){ var s = subTotal(); return (s === 0 || s >= 25000) ? 0 : 1500; }
@@ -383,7 +383,7 @@ footer{padding:40px 0 26px;color:var(--muted);font-size:14px;border-top:1px soli
   drOrder.addEventListener("click", function(){
     var keys = Object.keys(cart).filter(function(k){ return cart[k] > 0 && byId(k); });
     if (!keys.length) return;
-    var lines = ["[Démo Velpera] Nouvelle commande — Nafa Store", ""];
+    var lines = ["[Démo Velpera] Nouvelle commande — exemple boutique", ""];
     keys.forEach(function(k){ var it = byId(k); lines.push("• " + it.name + " × " + cart[k] + " — " + fmt(it.price * cart[k])); });
     var s = subTotal(), l = livraison();
     lines.push("", "Sous-total : " + fmt(s), "Livraison : " + (l === 0 ? "offerte" : fmt(l)), "Total : " + fmt(s + l));
