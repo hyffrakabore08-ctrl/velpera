@@ -26,6 +26,13 @@ prospects/
   p013-le-fromager/      Le Fromager — Zogona, Ouagadougou
   p014-aboussouan/       Aboussouan — Ouaga 2000
   p024-liza-food/        Liza Food — Liza Mall, Koulouba
+
+# Vague 2 (13 pages, générées par tools/build_vague2.py)
+  p004-la-rose-des-sables/  p015-la-perle/       p016-terra-nostra/
+  p017-new-monopol/         p018-iroko/          p019-chez-mme-sall/
+  p020-eldorado/            p021-cafe-du-bois/   p022-cafe-safir/
+  p023-amicha-tacos/        p025-naama-grill/    p026-delicity/
+  p027-bistrot-ouagalais/
 ```
 
 Pages `noindex`, sans lien depuis l'accueil : elles sont envoyées uniquement aux prospects concernés.

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Sénégalais Chez Mme SALL — Proposition de site (maquette Velpera)</title>
+<meta name="description" content="Proposition de site pour Restaurant Sénégalais Chez Mme SALL (Restaurant sénégalais · Ouagadougou) : maquette non officielle réalisée par Velpera.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C4744">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#F8F1E2;--bg2:#EFE4CE;--card:#FFFFFF;--ink:#2B2118;--muted:#77685A;--accent:#0F5E5A;--accent-ink:#F8F1E2;--accent-hi:#E8B04A;--hero1:#0C4744;--hero2:#14706A;--hero-ink:#F8F1E2;--hero-mut:#CFE3DF;--chip:#E8B04A;--chip-line:rgba(232,176,74,.5);--kicker:#E8B04A;--em:#E8B04A;--bar-bg:#2B2118;--bar-fg:#EFE4CE;--bar-hi:#E8B04A;--line:rgba(43,33,24,.13);--fh:Fraunces,Georgia,serif;--fb:'Inter','Segoe UI',system-ui,Roboto,Arial,sans-serif }
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--fh);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.prop-bar{background:var(--bar-bg);color:var(--bar-fg);font-size:12.5px;padding:9px 16px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+.prop-bar b{color:var(--bar-hi);font-weight:700;letter-spacing:.05em}
+.prop-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.hd{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:24px;height:74px}
+.logo{display:flex;align-items:center;gap:11px;min-width:0}
+.logo .mk{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.logo .mk svg{width:22px;height:22px}
+.logo b{font-family:var(--fh);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.05;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
+.hd nav{display:flex;gap:24px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--ink);opacity:.82}
+.hd nav a:hover{color:var(--accent);opacity:1}
+.hd .cta{background:var(--accent);color:var(--accent-ink);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.hd .cta svg{width:16px;height:16px}
+@media (max-width:900px){.hd nav{display:none}.hd-in{justify-content:space-between}}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--hero1),var(--hero2));color:var(--hero-ink)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:76px 0 84px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--kicker);margin-bottom:20px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--kicker)}
+.hero h1{font-size:clamp(38px,5.4vw,64px);color:var(--hero-ink)}
+.hero h1 em{font-style:normal;color:var(--em)}
+.hero p{margin-top:20px;font-size:17.5px;color:var(--hero-mut);max-width:520px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-line{border-color:var(--hero-mut);color:var(--hero-ink);opacity:.92}
+.btn-line:hover{border-color:var(--kicker);color:var(--kicker);opacity:1}
+.btn-wa{background:#25D366;color:#06301A}
+.btn-wa:hover{background:#3BE07C}
+.btn svg{width:18px;height:18px;flex:none}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.hero-tags span{font-size:12.5px;font-weight:600;border:1px solid var(--chip-line);color:var(--chip);padding:7px 13px;border-radius:999px}
+.hero-art svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 40px 70px -34px rgba(0,0,0,.5)}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr;padding:52px 0 58px;gap:32px}.hero-art{max-width:500px}}
+section{padding:82px 0}
+.sec-tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h2{font-size:clamp(30px,3.6vw,44px);color:var(--ink)}
+.sec-lead{margin-top:14px;color:var(--muted);max-width:620px;font-size:16.5px}
+.sec-head{margin-bottom:40px}
+@media (max-width:640px){section{padding:62px 0}}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+.acard .ic{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.acard .ic svg{width:22px;height:22px}
+.acard b{display:block;font-family:var(--fh);font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.acard span{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+@media (max-width:860px){.cards3{grid-template-columns:1fr}}
+.carte{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.carte-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.carte-grid p{color:var(--muted);margin-top:14px;font-size:16px}
+.carte-note{margin-top:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent-hi);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--ink);opacity:.9}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:22px 20px}
+.cat b{display:block;font-family:var(--fh);font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-.01em}
+.cat span{display:block;font-size:13px;color:var(--muted);margin-top:5px}
+.cat i{display:inline-block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:3px 8px;border-radius:999px;margin-top:12px}
+@media (max-width:900px){.carte-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.cats{grid-template-columns:1fr}}
+.contact{background:var(--hero1);color:var(--hero-ink)}
+.contact .sec-tag{color:var(--kicker)}
+.contact h2{color:var(--hero-ink)}
+.ct-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start}
+.ct-info p{color:var(--hero-mut);margin-top:14px;font-size:16px}
+.ct-lines{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.cl{display:flex;align-items:center;gap:13px;font-size:15px;color:var(--hero-ink)}
+.cl .ic{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:var(--kicker);flex:none}
+.cl .ic svg{width:18px;height:18px}
+.cl small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-mut);font-weight:600}
+.cl a{text-decoration:underline;text-underline-offset:3px}
+.card{background:var(--bg);color:var(--ink);border-radius:20px;padding:28px}
+.card h3{font-size:21px;margin-bottom:4px}
+.card .hint{font-size:13px;color:var(--muted);margin-bottom:20px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);opacity:.8;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
+.f textarea{min-height:82px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--accent)}
+.card .btn{width:100%}
+.card .btn + .btn{margin-top:10px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.note.err{color:#B3261E}
+.note.ok{color:#0E6B4A;font-weight:500}
+@media (max-width:900px){.ct-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.f-row{grid-template-columns:1fr}}
+footer{background:var(--bar-bg);color:var(--bar-fg);opacity:.95;padding:40px 0 26px;font-size:14px}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft-b{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.78}
+.ft-b a{color:var(--bar-hi);text-decoration:underline;font-weight:600}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px rgba(37,211,102,.4)}
+.wa-float svg{width:29px;height:29px;color:#fff}
+.wa-float.call{background:var(--accent)}
+
+</style>
+</head>
+<body>
+<div class="prop-bar"><b>PROPOSITION DE SITE</b> · Maquette offerte par <a href="../../index.html">Velpera</a> pour Restaurant Sénégalais Chez Mme SALL · version non officielle, à personnaliser avec vos photos et votre carte</div>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="Restaurant Sénégalais Chez Mme SALL">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c4-5 10-5 14 0-4 5-10 5-14 0z"/><path d="M17 12l4-3v6z"/><circle cx="7.5" cy="11.2" r=".9" fill="currentColor"/></svg></span>
+      <span><b>Restaurant Sénégalais Chez Mme SALL</b><small>Restaurant sénégalais · Ouagadougou</small></span>
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#atouts">L'adresse</a>
+      <a href="#carte">La carte</a>
+      <a href="#contact">Commander</a>
+    </nav>
+    <a class="cta" href="https://wa.me/22673845424?text=Bonjour%20Restaurant%20Sénégalais%20Chez%20Mme%20SALL%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4z"/></svg>WhatsApp</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">Restaurant sénégalais · Ouagadougou</span>
+        <h1>Les saveurs du Sénégal, <em>chez Mme SALL.</em></h1>
+        <p>Un restaurant sénégalais à Ouagadougou : les plats du Sénégal à découvrir sur place ou à commander.</p>
+        <div class="hero-btns">
+          <a class="btn btn-accent" href="#contact">Commander</a>
+          <a class="btn btn-line" href="#carte">Voir la carte</a>
+        </div>
+        <div class="hero-tags"><span>Cuisine sénégalaise</span><span>Ouagadougou</span><span>Sur place ou à emporter</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 520 430" role="img"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C4744"/><stop offset="1" stop-color="#14706A"/></linearGradient></defs><rect width="520" height="430" rx="22" fill="url(#hg)"/>
+      <circle cx="260" cy="220" r="176" fill="#fff" opacity=".06"/>
+      <circle cx="260" cy="220" r="136" fill="#E8B04A" opacity=".2"/>
+      <path d="M150 230c0-40 44-70 110-70s110 30 110 70z" fill="#E8B04A" opacity=".9"/>
+      <path d="M150 230h220c0 66-46 112-110 112s-110-46-110-112z" fill="#FFF9F0"/>
+      <path d="M150 230h220" stroke="#0F5E5A" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#0F5E5A"><circle cx="222" cy="208" r="14"/><circle cx="286" cy="196" r="16"/><circle cx="326" cy="212" r="11"/></g>
+      <g fill="#3E8E4F"><path d="M246 170c10-8 22-6 28 4-10 8-22 8-28-4z"/><path d="M316 168c8-8 20-6 26 2-8 8-20 8-26-2z"/></g>
+      <path d="M214 132c-6-14 4-22 0-36M260 122c-6-14 4-22 0-36M306 132c-6-14 4-22 0-36" stroke="#FFF9F0" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+      <circle cx="84" cy="110" r="22" fill="#E8B04A" opacity=".8"/><circle cx="440" cy="340" r="30" fill="#E8B04A" opacity=".3"/></svg></div>
+    </div>
+  </section>
+
+  <section id="atouts">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">L'adresse</span>
+        <h2>Les saveurs du Sénégal, à Ouagadougou.</h2>
+        <p class="sec-lead">Un restaurant sénégalais qui met le Sénégal dans votre assiette, à Ouagadougou.</p>
+      </div>
+      <div class="cards3"><div class="acard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c4-5 10-5 14 0-4 5-10 5-14 0z"/><path d="M17 12l4-3v6z"/><circle cx="7.5" cy="11.2" r=".9" fill="currentColor"/></svg></span><b>Cuisine sénégalaise</b><span>Les plats du Sénégal, à découvrir sur place.</span></div><div class="acard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15 20a5 5 0 017.5-4"/></svg></span><b>Sur place ou à emporter</b><span>Un repas en famille ou une commande à emporter.</span></div><div class="acard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><b>Ouagadougou</b><span>Adresse exacte à compléter avec l'établissement.</span></div></div>
+    </div>
+  </section>
+
+  <section class="carte" id="carte">
+    <div class="wrap carte-grid">
+      <div>
+        <span class="sec-tag">La carte</span>
+        <h2>Votre carte, vos prix, vos photos.</h2>
+        <p>Nous n'affichons aucun prix inventé. Cette page est prête à recevoir votre carte et vos photos.</p>
+        <div class="carte-note"><b>Rendu prévu :</b> chaque plat aura sa carte, avec prix et photo, et un bouton pour commander sur WhatsApp.</div>
+        <div class="hero-btns" style="margin-top:24px">
+          <a class="btn btn-accent" href="https://wa.me/22673845424?text=Bonjour%20Restaurant%20Sénégalais%20Chez%20Mme%20SALL%2C%20je%20souhaite%20envoyer%20ma%20carte%20pour%20la%20mettre%20en%20ligne." target="_blank" rel="noopener">Envoyer ma carte sur WhatsApp</a>
+        </div>
+      </div>
+      <div class="cats"><div class="cat"><b>Plats sénégalais</b><span>À compléter</span><i>à compléter</i></div><div class="cat"><b>Riz & céréales</b><span>À compléter</span><i>à compléter</i></div><div class="cat"><b>Grillades</b><span>À compléter</span><i>à compléter</i></div><div class="cat"><b>Boissons</b><span>À compléter</span><i>à compléter</i></div></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap ct-grid">
+      <div class="ct-info">
+        <span class="sec-tag">Commander</span>
+        <h2>Commander ou réserver.</h2>
+        <p>La demande part directement sur votre WhatsApp, prête à envoyer.</p>
+        <div class="ct-lines"><div class="cl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.8 2.1z"/></svg></span><div><small>Téléphone</small><a href="tel:+22673845424">73 84 54 24</a></div></div><div class="cl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><div><small>Adresse</small>Ouagadougou, Ouagadougou — <a href="https://www.google.com/maps/search/?api=1&query=Restaurant+Sénégalais+Chez+Mme+SALL+Ouagadougou" target="_blank" rel="noopener">voir sur la carte</a></div></div><div class="cl"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.6V14h2.7v8z"/></svg></span><div><small>Facebook</small><a href="https://www.facebook.com/abysall2/" target="_blank" rel="noopener">Restaurant Sénégalais Chez Mme SALL — Facebook</a></div></div></div>
+      </div>
+      <form class="card" id="pf" novalidate>
+        <h3>Votre demande</h3>
+        <p class="hint">La demande part sur le WhatsApp de Chez Mme SALL.</p>
+        <div class="f-row">
+          <div class="f"><label for="x-nom">Votre nom</label><input id="x-nom" type="text" placeholder="Ex. Awa Ouédraogo" autocomplete="name" required></div>
+          <div class="f"><label for="x-tel">Votre téléphone</label><input id="x-tel" type="tel" placeholder="Ex. 70 00 00 00" autocomplete="tel" required></div>
+        </div>
+        <div class="f-row">
+          <div class="f"><label for="x-type">Votre demande</label><select id="x-type"><option>Commander un plat</option><option>Réserver une table</option><option>Événement / groupe</option><option>Autre demande</option></select></div>
+          <div class="f"><label for="x-pers">Personnes</label><select id="x-pers"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10 et plus</option></select></div>
+        </div>
+        <div class="f-row">
+          <div class="f"><label for="x-date">Date</label><input id="x-date" type="date"></div>
+          <div class="f"><label for="x-heure">Heure</label><select id="x-heure"><option>12 h 00</option><option>13 h 00</option><option>19 h 00</option><option selected>20 h 00</option><option>21 h 00</option></select></div>
+        </div>
+        <div class="f"><label for="x-msg">Message (facultatif)</label><textarea id="x-msg" placeholder="Ex. Deux plats à emporter ce midi…"></textarea></div>
+        <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4z"/></svg> Envoyer ma demande sur WhatsApp</button>
+        
+        <p class="note" id="pf-note">La demande part sur le WhatsApp de Restaurant Sénégalais Chez Mme SALL. Aucun paiement n'est demandé sur le site.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <b style="font-family:var(--fh);font-size:19px">Restaurant Sénégalais Chez Mme SALL</b>
+        <p style="margin-top:8px;max-width:360px;opacity:.85">Restaurant sénégalais · Ouagadougou — Ouagadougou, Burkina Faso.</p>
+      </div>
+      <div>
+        <b>Contact</b><br><a href="tel:+22673845424">73 84 54 24</a> · <a href="https://www.facebook.com/abysall2/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="ft-b">
+      <span>Proposition de site — maquette non officielle réalisée pour Restaurant Sénégalais Chez Mme SALL. Carte et photos à compléter par l'établissement.</span>
+      <span>Maquette offerte par <a href="../../index.html">Velpera</a> · WhatsApp +226 46 87 24 00</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/22673845424?text=Bonjour%20Restaurant%20Sénégalais%20Chez%20Mme%20SALL%2C%20je%20souhaite%20des%20informations." target="_blank" rel="noopener" aria-label="Écrire à Restaurant Sénégalais Chez Mme SALL sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4z"/></svg></a>
+<script>
+(function(){
+  "use strict";
+  var NAME="Restaurant Sénégalais Chez Mme SALL";
+  var f=document.getElementById("pf"), note=document.getElementById("pf-note");
+  var d=document.getElementById("x-date");
+  function iso(x){return x.toISOString().slice(0,10);}
+  var today=new Date(); if(d){ d.min=iso(today); d.value=iso(today); }
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nom=document.getElementById("x-nom").value.trim(), tel=document.getElementById("x-tel").value.trim();
+    if(!nom||!tel){ note.textContent="Merci d'indiquer votre nom et votre téléphone."; note.className="note err"; return; }
+    var lines=["Bonjour "+NAME+", je vous contacte depuis votre site.","Nom : "+nom,"Téléphone : "+tel,"Demande : "+document.getElementById("x-type").value,"Personnes : "+document.getElementById("x-pers").value];
+    if(d && d.value){ var df=new Date(d.value+"T00:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}); lines.push("Date : "+df,"Heure : "+document.getElementById("x-heure").value); }
+    var m=document.getElementById("x-msg").value.trim(); if(m) lines.push("Message : "+m);
+    lines.push("","Merci de me confirmer.");
+    var txt=lines.join("\n");
+    var WA="22673845424";
+    note.className="note"; note.textContent="WhatsApp s'ouvre avec votre demande prête à envoyer.";
+    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank","noopener");
+  });
+})();
+</script>
+</body>
+</html>

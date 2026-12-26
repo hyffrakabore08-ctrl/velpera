@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Rose des Sables — Proposition de site (maquette Velpera)</title>
+<meta name="description" content="Proposition de site pour La Rose des Sables (Hôtel · Ouagadougou) : maquette non officielle réalisée par Velpera.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B3025">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#F7F1E6;--bg2:#EFE6D4;--card:#FFFFFF;--ink:#14201B;--muted:#6F6A5C;--accent:#0E3B2E;--accent-ink:#FBF6EC;--accent-hi:#F0C56A;--hero1:#0B3025;--hero2:#14523F;--hero-ink:#FBF6EC;--hero-mut:#D6E2D9;--chip:#F0C56A;--chip-line:rgba(240,197,106,.45);--kicker:#F0C56A;--em:#F0C56A;--bar-bg:#14201B;--bar-fg:#EFE6D4;--bar-hi:#F0C56A;--line:rgba(20,32,27,.12);--fh:Fraunces,Georgia,serif;--fb:'Inter','Segoe UI',system-ui,Roboto,Arial,sans-serif }
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--fh);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.prop-bar{background:var(--bar-bg);color:var(--bar-fg);font-size:12.5px;padding:9px 16px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+.prop-bar b{color:var(--bar-hi);font-weight:700;letter-spacing:.05em}
+.prop-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.hd{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:24px;height:74px}
+.logo{display:flex;align-items:center;gap:11px;min-width:0}
+.logo .mk{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.logo .mk svg{width:22px;height:22px}
+.logo b{font-family:var(--fh);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.05;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
+.hd nav{display:flex;gap:24px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--ink);opacity:.82}
+.hd nav a:hover{color:var(--accent);opacity:1}
+.hd .cta{background:var(--accent);color:var(--accent-ink);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.hd .cta svg{width:16px;height:16px}
+@media (max-width:900px){.hd nav{display:none}.hd-in{justify-content:space-between}}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--hero1),var(--hero2));color:var(--hero-ink)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:76px 0 84px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--kicker);margin-bottom:20px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--kicker)}
+.hero h1{font-size:clamp(38px,5.4vw,64px);color:var(--hero-ink)}
+.hero h1 em{font-style:normal;color:var(--em)}
+.hero p{margin-top:20px;font-size:17.5px;color:var(--hero-mut);max-width:520px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-line{border-color:var(--hero-mut);color:var(--hero-ink);opacity:.92}
+.btn-line:hover{border-color:var(--kicker);color:var(--kicker);opacity:1}
+.btn-wa{background:#25D366;color:#06301A}
+.btn-wa:hover{background:#3BE07C}
+.btn svg{width:18px;height:18px;flex:none}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.hero-tags span{font-size:12.5px;font-weight:600;border:1px solid var(--chip-line);color:var(--chip);padding:7px 13px;border-radius:999px}
+.hero-art svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 40px 70px -34px rgba(0,0,0,.5)}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr;padding:52px 0 58px;gap:32px}.hero-art{max-width:500px}}
+section{padding:82px 0}
+.sec-tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h2{font-size:clamp(30px,3.6vw,44px);color:var(--ink)}
+.sec-lead{margin-top:14px;color:var(--muted);max-width:620px;font-size:16.5px}
+.sec-head{margin-bottom:40px}
+@media (max-width:640px){section{padding:62px 0}}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+.acard .ic{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.acard .ic svg{width:22px;height:22px}
+.acard b{display:block;font-family:var(--fh);font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.acard span{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+@media (max-width:860px){.cards3{grid-template-columns:1fr}}
+.carte{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.carte-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.carte-grid p{color:var(--muted);margin-top:14px;font-size:16px}
+.carte-note{margin-top:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent-hi);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--ink);opacity:.9}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:22px 20px}
+.cat b{display:block;font-family:var(--fh);font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-.01em}
+.cat span{display:block;font-size:13px;color:var(--muted);margin-top:5px}
+.cat i{display:inline-block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:3px 8px;border-radius:999px;margin-top:12px}
+@media (max-width:900px){.carte-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.cats{grid-template-columns:1fr}}
+.contact{background:var(--hero1);color:var(--hero-ink)}
+.contact .sec-tag{color:var(--kicker)}
+.contact h2{color:var(--hero-ink)}
+.ct-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start}
+.ct-info p{color:var(--hero-mut);margin-top:14px;font-size:16px}
+.ct-lines{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.cl{display:flex;align-items:center;gap:13px;font-size:15px;color:var(--hero-ink)}
+.cl .ic{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:var(--kicker);flex:none}
+.cl .ic svg{width:18px;height:18px}
+.cl small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-mut);font-weight:600}
+.cl a{text-decoration:underline;text-underline-offset:3px}
+.card{background:var(--bg);color:var(--ink);border-radius:20px;padding:28px}
+.card h3{font-size:21px;margin-bottom:4px}
+.card .hint{font-size:13px;color:var(--muted);margin-bottom:20px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);opacity:.8;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
+.f textarea{min-height:82px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--accent)}
+.card .btn{width:100%}
+.card .btn + .btn{margin-top:10px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.note.err{color:#B3261E}
+.note.ok{color:#0E6B4A;font-weight:500}
+@media (max-width:900px){.ct-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.f-row{grid-template-columns:1fr}}
+footer{background:var(--bar-bg);color:var(--bar-fg);opacity:.95;padding:40px 0 26px;font-size:14px}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft-b{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.78}
+.ft-b a{color:var(--bar-hi);text-decoration:underline;font-weight:600}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px rgba(37,211,102,.4)}
+.wa-float svg{width:29px;height:29px;color:#fff}
+.wa-float.call{background:var(--accent)}
+
+</style>
+</head>
+<body>
+<div class="prop-bar"><b>PROPOSITION DE SITE</b> · Maquette offerte par <a href="../../index.html">Velpera</a> pour La Rose des Sables · version non officielle, à personnaliser avec vos photos et votre carte</div>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="La Rose des Sables">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6M3 18h18M6 10V7a2 2 0 012-2h8a2 2 0 012 2v3"/></svg></span>
+      <span><b>La Rose des Sables</b><small>Hôtel · Ouagadougou</small></span>
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#atouts">L'adresse</a>
+      <a href="#carte">La carte</a>
+      <a href="#contact">Réserver</a>
+    </nav>
+    <a class="cta" href="tel:+22625313014" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.8 2.1z"/></svg>25 31 30 14</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">Hôtel · Ouagadougou</span>
+        <h1>La Rose des Sables, <em>votre hôtel à Ouagadougou.</em></h1>
+        <p>Un hôtel créé en 1991 par Béatrice Dabiré, rénové et présent sur les guides et plateformes de voyage. Ici, l'essentiel : l'hôtel, les chambres et la demande de réservation.</p>
+        <div class="hero-btns">
+          <a class="btn btn-accent" href="#contact">Réserver</a>
+          <a class="btn btn-line" href="#carte">Voir la carte</a>
+        </div>
+        <div class="hero-tags"><span>Depuis 1991</span><span>Hôtel rénové</span><span>TripAdvisor & Petit Futé</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 520 430" role="img"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3025"/><stop offset="1" stop-color="#14523F"/></linearGradient></defs><rect width="520" height="430" rx="22" fill="url(#hg)"/>
+      <circle cx="410" cy="86" r="42" fill="#F0C56A" opacity=".95"/><circle cx="410" cy="86" r="68" fill="#F0C56A" opacity=".16"/>
+      <path d="M0 300c80-24 160-30 240-22 100 10 200 4 280-26v178H0z" fill="#000" opacity=".25"/>
+      <g fill="#F0C56A" opacity=".9"><path d="M70 430V300a56 56 0 01112 0v130z"/><path d="M210 430V330a46 46 0 0192 0v100z"/><path d="M330 430V350a38 38 0 0176 0v80z"/></g>
+      <g fill="#14523F"><path d="M92 430V306a34 34 0 0168 0v124z"/><path d="M228 430V334a28 28 0 0156 0v96z"/><path d="M344 430V354a24 24 0 0148 0v76z"/></g>
+      <g stroke="#F0C56A" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M456 330c-4-30 4-54 24-74M468 262c-16-4-26-14-30-30M476 250c14-2 24-10 30-22"/></g></svg></div>
+    </div>
+  </section>
+
+  <section id="atouts">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">L'adresse</span>
+        <h2>Un hôtel de caractère, créé en 1991.</h2>
+        <p class="sec-lead">Trois faits vérifiables sur La Rose des Sables — le reste (chambres, tarifs, photos) sera complété avec l'établissement.</p>
+      </div>
+      <div class="cards3"><div class="acard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span><b>Créé en 1991</b><span>Par Béatrice Dabiré, avec le soutien d'Emmaüs et du Relais (source : Petit Futé).</span></div><div class="acard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6M3 18h18M6 10V7a2 2 0 012-2h8a2 2 0 012 2v3"/></svg></span><b>Hôtel rénové</b><span>Un hôtel économique rénové il y a quelques années (source : HotelHunter).</span></div><div class="acard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 10.1l6.9-.8z"/></svg></span><b>Présent sur les guides</b><span>TripAdvisor, Petit Futé, HotelHunter : une réputation déjà installée.</span></div></div>
+    </div>
+  </section>
+
+  <section class="carte" id="carte">
+    <div class="wrap carte-grid">
+      <div>
+        <span class="sec-tag">La carte</span>
+        <h2>Votre carte, vos prix, vos photos.</h2>
+        <p>Nous n'affichons aucun tarif inventé. Cette page est prête à recevoir vos photos de chambres et vos tarifs réels.</p>
+        <div class="carte-note"><b>Rendu prévu :</b> chaque chambre aura sa carte : photo, type, équipements et tarif, avec un bouton pour demander la disponibilité.</div>
+        <div class="hero-btns" style="margin-top:24px">
+          <a class="btn btn-accent" href="tel:+22625313014" >Envoyer ma carte par téléphone</a>
+        </div>
+      </div>
+      <div class="cats"><div class="cat"><b>Chambres</b><span>Types et équipements</span><i>à compléter</i></div><div class="cat"><b>Salle de bain</b><span>Photos à ajouter</span><i>à compléter</i></div><div class="cat"><b>Espaces communs</b><span>Photos à ajouter</span><i>à compléter</i></div><div class="cat"><b>Tarifs</b><span>À communiquer</span><i>à compléter</i></div></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap ct-grid">
+      <div class="ct-info">
+        <span class="sec-tag">Réserver</span>
+        <h2>Demander une chambre.</h2>
+        <p>L'hôtel n'a pas de WhatsApp public : le formulaire prépare votre message et le copie, puis vous l'envoyez par SMS ou l'appelez directement.</p>
+        <div class="ct-lines"><div class="cl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.8 2.1z"/></svg></span><div><small>Téléphone</small><a href="tel:+22625313014">25 31 30 14</a></div></div><div class="cl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><div><small>Adresse</small>Ouagadougou, Ouagadougou — <a href="https://www.google.com/maps/search/?api=1&query=La+Rose+des+Sables+Ouagadougou" target="_blank" rel="noopener">voir sur la carte</a></div></div></div>
+      </div>
+      <form class="card" id="pf" novalidate>
+        <h3>Votre demande de réservation</h3>
+        <p class="hint">Préparez votre message : il est copié, il ne reste qu'à l'envoyer.</p>
+        <div class="f-row">
+          <div class="f"><label for="x-nom">Votre nom</label><input id="x-nom" type="text" placeholder="Ex. Awa Ouédraogo" autocomplete="name" required></div>
+          <div class="f"><label for="x-tel">Votre téléphone</label><input id="x-tel" type="tel" placeholder="Ex. 70 00 00 00" autocomplete="tel" required></div>
+        </div>
+        <div class="f-row">
+          <div class="f"><label for="x-type">Votre demande</label><select id="x-type"><option>Réserver une chambre</option><option>Demander un tarif</option><option>Autre demande</option></select></div>
+          <div class="f"><label for="x-pers">Personnes</label><select id="x-pers"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10 et plus</option></select></div>
+        </div>
+        <div class="f-row">
+          <div class="f"><label for="x-date">Date</label><input id="x-date" type="date"></div>
+          <div class="f"><label for="x-heure">Heure</label><select id="x-heure"><option>12 h 00</option><option>13 h 00</option><option>19 h 00</option><option selected>20 h 00</option><option>21 h 00</option></select></div>
+        </div>
+        <div class="f"><label for="x-msg">Message (facultatif)</label><textarea id="x-msg" placeholder="Ex. Deux chambres pour le week-end prochain…"></textarea></div>
+        <button class="btn btn-accent" type="submit">Préparer mon message</button>
+        <a class="btn btn-wa" href="tel:+22625313014" style="background:var(--accent);color:var(--accent-ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.8 2.1z"/></svg> Appeler le 25 31 30 14</a>
+        <p class="note" id="pf-note">Le message est copié : collez-le dans un SMS ou dictez-le au 25 31 30 14. Vous pouvez aussi appeler directement.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <b style="font-family:var(--fh);font-size:19px">La Rose des Sables</b>
+        <p style="margin-top:8px;max-width:360px;opacity:.85">Hôtel · Ouagadougou — Ouagadougou, Burkina Faso.</p>
+      </div>
+      <div>
+        <b>Contact</b><br><a href="tel:+22625313014">25 31 30 14</a>
+      </div>
+    </div>
+    <div class="ft-b">
+      <span>Proposition de site — maquette non officielle réalisée pour La Rose des Sables. Carte et photos à compléter par l'établissement.</span>
+      <span>Maquette offerte par <a href="../../index.html">Velpera</a> · WhatsApp +226 46 87 24 00</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float call" href="tel:+22625313014" aria-label="Appeler La Rose des Sables"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.8 2.1z"/></svg></a>
+<script>
+(function(){
+  "use strict";
+  var NAME="La Rose des Sables";
+  var f=document.getElementById("pf"), note=document.getElementById("pf-note");
+  var d=document.getElementById("x-date");
+  function iso(x){return x.toISOString().slice(0,10);}
+  var today=new Date(); if(d){ d.min=iso(today);  }
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nom=document.getElementById("x-nom").value.trim(), tel=document.getElementById("x-tel").value.trim();
+    if(!nom||!tel){ note.textContent="Merci d'indiquer votre nom et votre téléphone."; note.className="note err"; return; }
+    var lines=["Bonjour "+NAME+", je vous contacte depuis votre site.","Nom : "+nom,"Téléphone : "+tel,"Demande : "+document.getElementById("x-type").value,"Personnes : "+document.getElementById("x-pers").value];
+    if(d && d.value){ var df=new Date(d.value+"T00:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}); lines.push("Date : "+df,"Heure : "+document.getElementById("x-heure").value); }
+    var m=document.getElementById("x-msg").value.trim(); if(m) lines.push("Message : "+m);
+    lines.push("","Merci de me confirmer.");
+    var txt=lines.join("\n");
+    var TEL="25 31 30 14";
+    function done(ok){ if(ok){ note.className="note ok"; note.textContent="Message copié ! Collez-le dans un SMS ou dictez-le au "+TEL+". Vous pouvez aussi appeler directement."; } else { note.className="note"; note.textContent="Copie automatique impossible sur ce navigateur : sélectionnez le texte ci-dessous et copiez-le.\n\n"+txt; } }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){done(true);}, function(){done(false);}); } else { done(false); }
+  });
+})();
+</script>
+</body>
+</html>
