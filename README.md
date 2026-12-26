@@ -17,6 +17,19 @@ demos/
   boutique/index.html   Maquette « Nafa Store » — catalogue filtrable, panier → commande WhatsApp
 ```
 
+## Maquettes prospects (Vague 1, non listées sur le site)
+
+```
+prospects/
+  p001-hotel-sana/       Hôtel Sana — Cissin, Ouagadougou
+  p002-hotel-azur/       Hôtel Azur — Sandogo, Ouagadougou
+  p013-le-fromager/      Le Fromager — Zogona, Ouagadougou
+  p014-aboussouan/       Aboussouan — Ouaga 2000
+  p024-liza-food/        Liza Food — Liza Mall, Koulouba
+```
+
+Pages `noindex`, sans lien depuis l'accueil : elles sont envoyées uniquement aux prospects concernés.
+
 ## Principes
 
 - **Aucune étape de build** : HTML, CSS et JavaScript natifs. Un fichier = une page.

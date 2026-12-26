@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hôtel Azur — Proposition de site (maquette Velpera)</title>
+<meta name="description" content="Proposition de site pour l'Hôtel Azur à Sandogo, Ouagadougou : hôtel-restaurant. Maquette non officielle réalisée par Velpera.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B2545">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2545; --navy-2:#0F3159; --azure:#1D6FB8; --azure-2:#3D93D9; --gold:#E0B24C; --gold-2:#F3CF7A; --sand:#F5F1E8; --sand-2:#EAE3D3; --ink:#0E1A2B; --muted:#5F6A79; --line:rgba(11,37,69,.12); --wa:#25D366;
+  --fh:'Sora','Segoe UI',system-ui,Arial,sans-serif; --fb:'Inter','Segoe UI',system-ui,Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--fh);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.prop-bar{background:var(--ink);color:#E8EEF7;font-size:12.5px;padding:9px 16px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+.prop-bar b{color:var(--gold-2);font-weight:700;letter-spacing:.05em}
+.prop-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(245,241,232,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:26px;height:74px}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--fh);font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--navy)}
+.logo .mk{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--azure-2),var(--navy));display:grid;place-items:center;flex:none}
+.logo .mk svg{width:22px;height:22px;color:#fff}
+.hd nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500;color:#2A3B54}
+.hd nav a:hover{color:var(--azure)}
+.hd .cta{background:var(--navy);color:#F5F1E8;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.hd .cta:hover{background:var(--azure)}
+.hd .cta svg{width:15px;height:15px}
+@media (max-width:880px){.hd nav{display:none}.hd-in{justify-content:space-between}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,#1D6FB8 0%,#0F3159 45%,#0B2545 100%);color:#F5F1E8}
+.hero::before{content:"AZUR";position:absolute;right:-30px;bottom:-60px;font-family:var(--fh);font-weight:800;font-size:clamp(180px,30vw,380px);line-height:1;letter-spacing:-.05em;color:rgba(255,255,255,.045);pointer-events:none}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:80px 0 86px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);margin-bottom:20px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--gold)}
+.hero h1{font-size:clamp(40px,5.6vw,66px);color:#F7F4EC}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero p{margin-top:20px;font-size:17.5px;color:#C9D8EA;max-width:520px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#22180A}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-line{border-color:rgba(245,241,232,.35);color:#F5F1E8}
+.btn-line:hover{border-color:var(--gold-2);color:var(--gold-2)}
+.btn-navy{background:var(--navy);color:#F5F1E8}
+.btn-navy:hover{background:var(--azure)}
+.btn-wa{background:var(--wa);color:#06301A}
+.btn-wa:hover{background:#3BE07C}
+.btn svg{width:18px;height:18px;flex:none}
+.hero-facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+.hero-facts span{font-size:13px;font-weight:600;border:1px solid rgba(243,207,122,.45);color:var(--gold-2);padding:7px 13px;border-radius:999px}
+.hero-art svg{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr;padding:54px 0 60px;gap:34px}.hero-art{max-width:520px}}
+
+section{padding:84px 0}
+.sec-tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--azure);margin-bottom:12px}
+h2{font-size:clamp(30px,3.6vw,44px);color:var(--navy)}
+.sec-lead{margin-top:14px;color:var(--muted);max-width:600px;font-size:16.5px}
+.sec-head{margin-bottom:40px}
+@media (max-width:640px){section{padding:64px 0}}
+
+/* deux univers */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.duo-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;position:relative;overflow:hidden}
+.duo-card .ic{width:46px;height:46px;border-radius:12px;background:rgba(29,111,184,.1);color:var(--azure);display:grid;place-items:center;margin-bottom:18px}
+.duo-card .ic svg{width:23px;height:23px}
+.duo-card h3{font-size:23px;color:var(--navy)}
+.duo-card p{color:var(--muted);font-size:15px;margin-top:10px}
+.duo-card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.duo-card .tags span{font-size:12px;font-weight:600;background:var(--sand);border:1px solid var(--line);padding:5px 11px;border-radius:999px;color:#3A4C66}
+@media (max-width:820px){.duo{grid-template-columns:1fr}}
+
+/* chambres */
+.chambres{background:var(--sand-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.ch-grid p{color:var(--muted);margin-top:14px;font-size:16px}
+.ch-note{margin-top:20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;font-size:14px;color:#4A463C}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slot{border:1.5px dashed rgba(11,37,69,.28);border-radius:16px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#7C8797;background:rgba(255,255,255,.55);text-align:center;padding:12px}
+.slot svg{width:26px;height:26px;opacity:.7}
+.slot b{font-size:13px;font-weight:600;color:#4C5A6E}
+.slot span{font-size:11.5px}
+@media (max-width:900px){.ch-grid{grid-template-columns:1fr;gap:28px}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc-item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.svc-item .ic{width:40px;height:40px;border-radius:11px;background:rgba(29,111,184,.1);color:var(--azure);display:grid;place-items:center;margin-bottom:14px}
+.svc-item .ic svg{width:19px;height:19px}
+.svc-item b{display:block;font-family:var(--fh);font-weight:700;font-size:17.5px;letter-spacing:-.01em;color:var(--navy)}
+.svc-item span{display:block;font-size:14px;color:var(--muted);margin-top:5px}
+@media (max-width:860px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* contact / formulaire */
+.contact{background:var(--navy);color:#E8EEF7}
+.contact .sec-tag{color:var(--gold-2)}
+.contact h2{color:#F7F4EC}
+.ct-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:start}
+.ct-info p{color:#C2D2E6;margin-top:14px;font-size:16px}
+.ct-lines{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.cl{display:flex;align-items:center;gap:13px;font-size:15px;color:#EEF3F9}
+.cl .ic{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:var(--gold-2);flex:none}
+.cl .ic svg{width:18px;height:18px}
+.cl small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8FA6C2;font-weight:600}
+.cl a{text-decoration:underline;text-underline-offset:3px}
+.form-card{background:var(--sand);color:var(--ink);border-radius:22px;padding:30px}
+.form-card h3{font-size:21px;color:var(--navy);margin-bottom:6px}
+.form-card .hint{font-size:13px;color:var(--muted);margin-bottom:20px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:12.5px;font-weight:600;color:#3A4C66;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;padding:13px;border:1px solid rgba(11,37,69,.2);border-radius:11px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.f textarea{min-height:84px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--azure)}
+.form-card .btn{width:100%}
+.form-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.form-note.err{color:#B3261E}
+.form-note.ok{color:#0E6B4A;font-weight:500}
+@media (max-width:900px){.ct-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.f-row{grid-template-columns:1fr}}
+
+footer{background:#081A30;color:#A9BBD2;padding:40px 0 26px;font-size:14px}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft-b{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7E93AD}
+.ft-b a{color:var(--gold-2);text-decoration:underline;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="prop-bar"><b>PROPOSITION DE SITE</b> · Maquette offerte par <a href="../../index.html">Velpera</a> pour l'Hôtel Azur · version non officielle, à personnaliser avec vos photos et tarifs</div>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="Hôtel Azur">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 15c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M8 11V6a2 2 0 014 0M14 11V7a2 2 0 014 0"/></svg></span>
+      Hôtel Azur
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#maison">L'établissement</a>
+      <a href="#chambres">Chambres</a>
+      <a href="#contact">Réserver</a>
+    </nav>
+    <a class="cta" href="tel:+22625509119">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.8 2.1z"/></svg>
+      25 50 91 19
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">Complexe hôtelier · Sandogo, Ouagadougou</span>
+        <h1>L'hôtel-restaurant <em>de Sandogo.</em></h1>
+        <p>L'Hôtel Azur vous accueille à Sandogo, à Ouagadougou : des chambres pour votre séjour et un restaurant pour vos repas en famille ou à emporter.</p>
+        <div class="hero-btns">
+          <a class="btn btn-gold" href="#contact">Demander une chambre</a>
+          <a class="btn btn-line" href="https://m.me/HotelAzue.bf" target="_blank" rel="noopener">Écrire sur Facebook</a>
+        </div>
+        <div class="hero-facts"><span>Hôtel</span><span>Restaurant</span><span>Sandogo</span><span>Commandes en famille</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 430" role="img">
+          <defs>
+            <linearGradient id="az1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D6FB8"/><stop offset="1" stop-color="#0B2545"/></linearGradient>
+            <linearGradient id="az2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3D93D9"/><stop offset="1" stop-color="#1D6FB8"/></linearGradient>
+          </defs>
+          <rect width="520" height="430" rx="22" fill="url(#az1)"/>
+          <circle cx="410" cy="82" r="40" fill="#F3CF7A"/>
+          <circle cx="410" cy="82" r="64" fill="#F3CF7A" opacity=".16"/>
+          <rect x="48" y="150" width="270" height="160" rx="12" fill="#F5F1E8"/>
+          <rect x="48" y="140" width="270" height="20" rx="10" fill="#E0B24C"/>
+          <g fill="#0F3159"><rect x="66" y="176" width="40" height="52" rx="6"/><rect x="118" y="176" width="40" height="52" rx="6"/><rect x="170" y="176" width="40" height="52" rx="6"/><rect x="222" y="176" width="40" height="52" rx="6"/></g>
+          <g fill="#3D93D9"><rect x="74" y="184" width="24" height="36" rx="4"/><rect x="126" y="184" width="24" height="36" rx="4"/><rect x="178" y="184" width="24" height="36" rx="4"/><rect x="230" y="184" width="24" height="36" rx="4"/></g>
+          <rect x="150" y="248" width="56" height="62" rx="8" fill="#0B2545"/>
+          <rect x="338" y="196" width="132" height="114" rx="12" fill="#0F3159" stroke="#E0B24C" stroke-width="3"/>
+          <path d="M362 232c0-8 6-14 14-14s14 6 14 14M370 232h56M372 232v28M398 232v28M424 232v28" stroke="#F3CF7A" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M0 344c60-18 120-18 180 0s120 18 180 0 120-18 160 0v86H0z" fill="#081A30"/>
+          <g stroke="#3D93D9" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M56 372c18-8 36-8 54 0s36 8 54 0M216 372c18-8 36-8 54 0s36 8 54 0M360 372c18-8 36-8 54 0s36 8 54 0M110 398c18-8 36-8 54 0s36 8 54 0M290 398c18-8 36-8 54 0s36 8 54 0"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAISON -->
+  <section id="maison">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">L'établissement</span>
+        <h2>Un hôtel et un restaurant, à Sandogo.</h2>
+        <p class="sec-lead">Deux univers dans une même adresse : les chambres pour se poser, le restaurant pour se retrouver.</p>
+      </div>
+      <div class="duo">
+        <div class="duo-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6M3 18h18M6 10V7a2 2 0 012-2h8a2 2 0 012 2v3"/></svg></span>
+          <h3>Les chambres</h3>
+          <p>Des chambres pour vos séjours à Ouagadougou, à Sandogo. Les photos et les tarifs réels seront intégrés ici dès que vous nous les transmettez.</p>
+          <div class="tags"><span>Photos à compléter</span><span>Tarifs sur demande</span></div>
+        </div>
+        <div class="duo-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16a8 8 0 01-16 0zM8 8c0-2 1.5-3 1.5-4M12 8c0-2 1.5-3 1.5-4M16 8c0-2 1.5-3 1.5-4"/></svg></span>
+          <h3>Le restaurant</h3>
+          <p>Le restaurant de l'Hôtel Azur prépare aussi vos repas en famille. Un client peut demander un plat ou un menu complet directement depuis le site.</p>
+          <div class="tags"><span>Repas en famille</span><span>Commande par message</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMBRES -->
+  <section class="chambres" id="chambres">
+    <div class="wrap ch-grid">
+      <div>
+        <span class="sec-tag">Chambres</span>
+        <h2>Vos chambres, vos photos, vos tarifs.</h2>
+        <p>Cette page n'affiche aucun prix inventé. Elle est prête à recevoir vos photos de chambres et vos tarifs réels, dès que vous nous les confiez.</p>
+        <p>Chaque chambre aura sa carte : photo, type, équipements et tarif, avec un bouton pour demander la disponibilité.</p>
+        <div class="ch-note"><b>Ce qu'on peut ajouter :</b> types de chambres, équipements, horaires d'arrivée et de départ, conditions de réservation — uniquement avec vos informations.</div>
+        <div class="hero-btns" style="margin-top:24px">
+          <a class="btn btn-navy" href="#contact">Demander un tarif</a>
+        </div>
+      </div>
+      <div class="slots" aria-label="Emplacements pour vos photos">
+        <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Votre photo</b><span>Chambre</span></div>
+        <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Votre photo</b><span>Salle de bain</span></div>
+        <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Votre photo</b><span>Restaurant</span></div>
+        <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Votre photo</b><span>Façade</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">En bref</span>
+        <h2>Ce que le site met en avant.</h2>
+      </div>
+      <div class="svc">
+        <div class="svc-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+          <b>Sandogo, Ouagadougou</b><span>Une adresse facile à retrouver, avec un lien vers la carte.</span>
+        </div>
+        <div class="svc-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 01-8.5 8.3 8.6 8.6 0 01-3.9-.9L3 21l1.9-4.7A8.3 8.3 0 013.5 11.5 8.4 8.4 0 0112 3.2a8.4 8.4 0 019 8.3z"/></svg></span>
+          <b>Demande par message</b><span>Le client envoie ses dates et son besoin en un clic.</span>
+        </div>
+        <div class="svc-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16a8 8 0 01-16 0zM8 8c0-2 1.5-3 1.5-4M12 8c0-2 1.5-3 1.5-4M16 8c0-2 1.5-3 1.5-4"/></svg></span>
+          <b>Restaurant en avant</b><span>Une page dédiée aux repas en famille et aux commandes.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap ct-grid">
+      <div class="ct-info">
+        <span class="sec-tag">Réserver</span>
+        <h2>Parlons de votre séjour.</h2>
+        <p>L'Hôtel Azur n'a pas encore de WhatsApp public : le formulaire prépare votre message, le copie, puis vous l'envoyez sur la page Facebook de l'hôtel — ou vous appelez directement.</p>
+        <div class="ct-lines">
+          <div class="cl">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.8 2.1z"/></svg></span>
+            <div><small>Téléphone</small><a href="tel:+22625509119">+226 25 50 91 19</a></div>
+          </div>
+          <div class="cl">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.6V14h2.7v8z"/></svg></span>
+            <div><small>Facebook</small><a href="https://www.facebook.com/HotelAzue.bf/" target="_blank" rel="noopener">facebook.com/HotelAzue.bf</a></div>
+          </div>
+          <div class="cl">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+            <div><small>Adresse</small>Sandogo, Ouagadougou — <a href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+Azur+Sandogo+Ouagadougou" target="_blank" rel="noopener">voir sur la carte</a></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form-card" id="azur-form" novalidate>
+        <h3>Demander une chambre ou un plat</h3>
+        <p class="hint">Votre message est préparé ici, puis copié : il ne reste qu'à le coller dans Messenger ou à nous le dicter au téléphone.</p>
+        <div class="f-row">
+          <div class="f"><label for="a-nom">Votre nom</label><input id="a-nom" type="text" placeholder="Ex. Issa Sawadogo" autocomplete="name" required></div>
+          <div class="f"><label for="a-tel">Votre téléphone</label><input id="a-tel" type="tel" placeholder="Ex. 70 00 00 00" autocomplete="tel" required></div>
+        </div>
+        <div class="f-row">
+          <div class="f"><label for="a-arrivee">Arrivée (si séjour)</label><input id="a-arrivee" type="date"></div>
+          <div class="f"><label for="a-depart">Départ</label><input id="a-depart" type="date"></div>
+        </div>
+        <div class="f-row">
+          <div class="f"><label for="a-pers">Personnes</label><select id="a-pers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 et plus</option></select></div>
+          <div class="f"><label for="a-type">Votre demande</label><select id="a-type"><option>Chambre</option><option>Repas en famille (restaurant)</option><option>Événement / groupe</option><option>Autre</option></select></div>
+        </div>
+        <div class="f"><label for="a-msg">Message (facultatif)</label><textarea id="a-msg" placeholder="Ex. Deux chambres pour samedi soir…"></textarea></div>
+        <button class="btn btn-navy" type="submit" style="margin-bottom:10px">Préparer mon message</button>
+        <a class="btn btn-wa" href="https://m.me/HotelAzue.bf" target="_blank" rel="noopener" id="a-messenger" style="width:100%">Ouvrir Messenger (Hôtel Azur)</a>
+        <p class="form-note" id="azur-note">Le message préparé est copié dans votre presse-papiers : collez-le dans la conversation Messenger qui s'ouvre. Vous pouvez aussi appeler le 25 50 91 19.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <b style="font-family:var(--fh);font-size:19px;color:#F7F4EC">Hôtel Azur</b>
+        <p style="margin-top:8px;max-width:340px">Complexe hôtelier — hôtel et restaurant, Sandogo, Ouagadougou, Burkina Faso.</p>
+      </div>
+      <div>
+        <b style="color:#F7F4EC">Contact</b><br>
+        <a href="tel:+22625509119">+226 25 50 91 19</a><br>
+        <a href="https://www.facebook.com/HotelAzue.bf/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@bf.azurhotel" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+    <div class="ft-b">
+      <span>Proposition de site — maquette non officielle réalisée pour l'Hôtel Azur. Tarifs et photos à compléter par l'établissement.</span>
+      <span>Maquette offerte par <a href="../../index.html">Velpera</a> · WhatsApp +226 46 87 24 00</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var f=document.getElementById("azur-form"), note=document.getElementById("azur-note");
+  var arr=document.getElementById("a-arrivee"), dep=document.getElementById("a-depart");
+  function iso(d){return d.toISOString().slice(0,10);}
+  var today=new Date(); today.setHours(0,0,0,0);
+  arr.min=iso(today); dep.min=iso(today);
+  function fr(d){ var x=new Date(d+"T00:00:00"); return x.toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"}); }
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nom=document.getElementById("a-nom").value.trim(), tel=document.getElementById("a-tel").value.trim();
+    if(!nom||!tel){ note.textContent="Merci d'indiquer votre nom et votre téléphone."; note.className="form-note err"; return; }
+    var lines=["Bonjour Hôtel Azur, je vous contacte depuis votre site.",
+      "Nom : "+nom,"Téléphone : "+tel,
+      "Demande : "+document.getElementById("a-type").value,
+      "Personnes : "+document.getElementById("a-pers").value];
+    if(arr.value) lines.push("Arrivée : "+fr(arr.value));
+    if(dep.value) lines.push("Départ : "+fr(dep.value));
+    var m=document.getElementById("a-msg").value.trim(); if(m) lines.push("Message : "+m);
+    var txt=lines.join("\n");
+    function done(ok){
+      if(ok){ note.className="form-note ok"; note.textContent="Message copié ! Collez-le dans Messenger (bouton vert ci-dessus) ou envoyez-le par SMS au 25 50 91 19."; }
+      else { note.className="form-note"; note.textContent="Copie automatique impossible sur ce navigateur : sélectionnez le texte ci-dessous et copiez-le.\n\n"+txt; }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){done(true);}, function(){done(false);});
+    } else { done(false); }
+  });
+})();
+</script>
+</body>
+</html>

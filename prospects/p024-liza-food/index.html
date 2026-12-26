@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liza Food — Proposition de site (maquette Velpera)</title>
+<meta name="description" content="Proposition de site pour Liza Food, Liza Mall, Koulouba, Ouagadougou : restaurant, fast-food, pâtisserie, boulangerie, glacier. Maquette non officielle réalisée par Velpera.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF6EC">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6EC; --cream-2:#FBEAD7; --coral:#E4572E; --coral-d:#C8431D; --teal:#1F8A7A; --gold:#F2B705; --cocoa:#2B1B12; --muted:#7A6656; --line:rgba(43,27,18,.12); --wa:#25D366;
+  --fh:'Sora','Segoe UI',system-ui,Arial,sans-serif; --fb:'Inter','Segoe UI',system-ui,Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--cocoa);font-family:var(--fb);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--fh);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+.prop-bar{background:var(--cocoa);color:#FBEAD7;font-size:12.5px;padding:9px 16px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+.prop-bar b{color:var(--gold);font-weight:700;letter-spacing:.05em}
+.prop-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,246,236,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:26px;height:74px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo .mk{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--coral) 0 55%,var(--gold) 55% 100%);display:grid;place-items:center;flex:none}
+.logo .mk svg{width:22px;height:22px;color:#fff}
+.logo b{font-family:var(--fh);font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1;display:block}
+.logo small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:3px}
+.hd nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500;color:#5A4334}
+.hd nav a:hover{color:var(--coral)}
+.hd .cta{background:var(--coral);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.hd .cta:hover{background:var(--coral-d)}
+.hd .cta svg{width:16px;height:16px}
+@media (max-width:880px){.hd nav{display:none}.hd-in{justify-content:space-between}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:82px 0 86px}
+.hero::before{content:"";position:absolute;right:-180px;top:-160px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(228,87,46,.2),transparent 65%)}
+.hero::after{content:"";position:absolute;left:-160px;bottom:-220px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(31,138,122,.18),transparent 65%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin-bottom:20px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--coral)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);color:var(--cocoa)}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{margin-top:20px;font-size:17.5px;color:#5A4334;max-width:520px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:var(--coral-d)}
+.btn-line{border-color:rgba(43,27,18,.28);color:var(--cocoa)}
+.btn-line:hover{border-color:var(--cocoa);background:rgba(43,27,18,.05)}
+.btn-wa{background:var(--wa);color:#06301A}
+.btn-wa:hover{background:#3BE07C}
+.btn svg{width:18px;height:18px;flex:none}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.hero-facts span{font-size:12.5px;font-weight:600;background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:999px;color:#5A4334}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 40px 70px -40px rgba(43,27,18,.5)}
+@media (max-width:900px){.hero{padding:54px 0 60px}.hero-in{grid-template-columns:1fr;gap:34px}.hero-art{max-width:500px}}
+
+section{padding:82px 0}
+.sec-tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+h2{font-size:clamp(30px,3.6vw,44px);color:var(--cocoa)}
+.sec-lead{margin-top:14px;color:var(--muted);max-width:600px;font-size:16.5px}
+.sec-head{margin-bottom:40px}
+@media (max-width:640px){section{padding:62px 0}}
+
+/* univers */
+.univ{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.u{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;transition:transform .25s,box-shadow .25s}
+.u:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(43,27,18,.35)}
+.u .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;margin:0 auto 14px}
+.u .ic svg{width:25px;height:25px}
+.u:nth-child(1) .ic{background:rgba(228,87,46,.12);color:var(--coral)}
+.u:nth-child(2) .ic{background:rgba(242,183,5,.18);color:#B8860B}
+.u:nth-child(3) .ic{background:rgba(31,138,122,.12);color:var(--teal)}
+.u:nth-child(4) .ic{background:rgba(43,27,18,.08);color:var(--cocoa)}
+.u:nth-child(5) .ic{background:rgba(228,87,46,.12);color:var(--coral)}
+.u b{display:block;font-family:var(--fh);font-weight:700;font-size:16.5px;letter-spacing:-.01em}
+.u span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+@media (max-width:960px){.univ{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.univ{grid-template-columns:1fr 1fr}}
+
+/* carte */
+.carte{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.carte-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.carte-grid p{color:#6B5546;margin-top:14px;font-size:16px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:#fff;border:1.5px dashed rgba(43,27,18,.22);border-radius:16px;padding:22px 20px}
+.cat b{display:block;font-family:var(--fh);font-weight:700;font-size:18px;color:var(--cocoa);letter-spacing:-.01em}
+.cat span{display:block;font-size:13px;color:var(--muted);margin-top:5px}
+.cat i{display:inline-block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);background:rgba(228,87,46,.1);padding:3px 8px;border-radius:999px;margin-top:12px}
+.carte-note{margin-top:18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;font-size:14px;color:#5A4334}
+@media (max-width:900px){.carte-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.cats{grid-template-columns:1fr}}
+
+/* contact */
+.ct{background:var(--cocoa);color:#FBEAD7}
+.ct .sec-tag{color:var(--gold)}
+.ct h2{color:#FFF6EC}
+.ct-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start}
+.ct-info p{color:#D9C4B2;margin-top:14px;font-size:16px}
+.ct-lines{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.cl{display:flex;align-items:center;gap:13px;font-size:15px;color:#F6E7D8}
+.cl .ic{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:var(--gold);flex:none}
+.cl .ic svg{width:18px;height:18px}
+.cl small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#B49C89;font-weight:600}
+.cl a{text-decoration:underline;text-underline-offset:3px}
+.card{background:var(--cream);color:var(--cocoa);border-radius:20px;padding:28px}
+.card h3{font-size:21px;margin-bottom:4px}
+.card .hint{font-size:13px;color:var(--muted);margin-bottom:20px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:12.5px;font-weight:600;color:#5A4334;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;padding:13px;border:1px solid rgba(43,27,18,.2);border-radius:11px;font:inherit;font-size:15px;background:#fff;color:var(--cocoa)}
+.f textarea{min-height:82px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--coral)}
+.card .btn{width:100%}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.note.err{color:#B3261E}
+@media (max-width:900px){.ct-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.f-row{grid-template-columns:1fr}}
+
+footer{background:#1F130C;color:#C4AE9C;padding:40px 0 26px;font-size:14px}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft-b{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8E7A69}
+.ft-b a{color:var(--gold);text-decoration:underline;font-weight:600}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px rgba(37,211,102,.4)}
+.wa-float svg{width:29px;height:29px;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="prop-bar"><b>PROPOSITION DE SITE</b> · Maquette offerte par <a href="../../index.html">Velpera</a> pour Liza Food · version non officielle, à personnaliser avec vos photos et votre carte</div>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="Liza Food">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1 11H7z"/><path d="M9 9a3 3 0 016 0"/><path d="M9 14c1.5 1 4.5 1 6 0"/></svg></span>
+      <span><b>Liza Food</b><small>Liza Mall · Koulouba</small></span>
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#univers">Nos univers</a>
+      <a href="#carte">La carte</a>
+      <a href="#contact">Commander</a>
+    </nav>
+    <a class="cta" href="https://wa.me/22605013863?text=Bonjour%20Liza%20Food%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding-top:82px">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">Restaurant · Pâtisserie · Glacier — Koulouba</span>
+        <h1>Cinq univers gourmands, <em>au 5e étage de Liza Mall.</em></h1>
+        <p>Restaurant, fast-food, pâtisserie, boulangerie et glacier : Liza Food réunit tout cela au 5e étage de Liza Mall, à Koulouba. On découvre, on choisit, on commande.</p>
+        <div class="hero-btns">
+          <a class="btn btn-coral" href="#contact">Commander sur WhatsApp</a>
+          <a class="btn btn-line" href="#univers">Voir les cinq univers</a>
+        </div>
+        <div class="hero-facts"><span>Liza Mall, Koulouba</span><span>5e étage</span><span>05 01 38 63</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 430" role="img">
+          <defs>
+            <linearGradient id="lz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9D2"/><stop offset="1" stop-color="#F9D3B4"/></linearGradient>
+          </defs>
+          <rect width="520" height="430" rx="24" fill="url(#lz)"/>
+          <circle cx="398" cy="92" r="62" fill="#F2B705"/>
+          <circle cx="398" cy="92" r="30" fill="#FFE9D2"/>
+          <rect x="48" y="230" width="160" height="130" rx="18" fill="#E4572E"/>
+          <rect x="66" y="246" width="124" height="42" rx="10" fill="#FFF6EC" opacity=".9"/>
+          <rect x="66" y="298" width="124" height="14" rx="7" fill="#FFF6EC" opacity=".55"/>
+          <rect x="66" y="320" width="80" height="14" rx="7" fill="#FFF6EC" opacity=".55"/>
+          <path d="M250 360c0-56 30-100 70-100s70 44 70 100z" fill="#1F8A7A"/>
+          <path d="M250 360h140" stroke="#145E53" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="300" cy="300" r="14" fill="#FFF6EC"/><circle cx="344" cy="316" r="10" fill="#FFF6EC" opacity=".8"/>
+          <path d="M430 330c0-30 18-52 40-52s40 22 40 52z" fill="#2B1B12"/>
+          <path d="M400 170l28-48 28 48z" fill="#E4572E"/>
+          <circle cx="428" cy="150" r="14" fill="#FFF6EC"/>
+          <g fill="#2B1B12" opacity=".85"><circle cx="92" cy="86" r="8"/><circle cx="120" cy="70" r="8"/><circle cx="148" cy="86" r="8"/><circle cx="106" cy="112" r="8"/><circle cx="134" cy="112" r="8"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIVERS -->
+  <section id="univers">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Nos univers</span>
+        <h2>Cinq façons de se faire plaisir.</h2>
+        <p class="sec-lead">Tout ce que propose Liza Food, réuni dans une seule adresse à Liza Mall.</p>
+      </div>
+      <div class="univ">
+        <div class="u"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v8a2 2 0 004 0V3M7 11v10M15 3c-1.5 2-2 4-2 6s1 3 3 3v9"/></svg></span><b>Restaurant</b><span>Plats et menus</span></div>
+        <div class="u"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 01-16 0zM8 7c0-2 1.5-3 1.5-4M12 7c0-2 1.5-3 1.5-4M16 7c0-2 1.5-3 1.5-4"/></svg></span><b>Fast-food</b><span>Burgers, tacos, frites</span></div>
+        <div class="u"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16V9l-8-5-8 5zM4 14h16M12 4v5M9 17v-1M15 17v-1"/></svg></span><b>Pâtisserie</b><span>Gâteaux et douceurs</span></div>
+        <div class="u"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12c0-4 3-7 7-7s7 3 7 7v2H5zM8 10l1.5 1M13 8l2 2M7 19h10"/></svg></span><b>Boulangerie</b><span>Pains et viennoiseries</span></div>
+        <div class="u"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11c0-3 2-5 5-5s5 2 5 5l-2 9H9zM7 14h10M10 6c0-1.5 1-2 1-3"/></svg></span><b>Glacier</b><span>Crèmes glacées</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTE -->
+  <section class="carte" id="carte">
+    <div class="wrap carte-grid">
+      <div>
+        <span class="sec-tag">La carte</span>
+        <h2>Votre carte, vos prix, vos photos.</h2>
+        <p>Nous n'affichons aucun produit ni aucun prix inventé. Cette page est prête à recevoir votre carte réelle — plats, pâtisseries, glaces — avec photos et prix, dès que vous nous la confiez.</p>
+        <div class="carte-note"><b>Rendu prévu :</b> chaque univers aura sa section, avec le nom de l'article, sa description, son prix et une photo — et un bouton « Commander sur WhatsApp ».</div>
+        <div class="hero-btns" style="margin-top:24px">
+          <a class="btn btn-coral" href="https://wa.me/22605013863?text=Bonjour%20Liza%20Food%2C%20je%20souhaite%20recevoir%20votre%20carte%20pour%20la%20mettre%20en%20ligne." target="_blank" rel="noopener">Envoyer ma carte sur WhatsApp</a>
+        </div>
+      </div>
+      <div class="cats" aria-label="Catégories prévues">
+        <div class="cat"><b>Restaurant</b><span>Plats du jour et menus</span><i>à compléter</i></div>
+        <div class="cat"><b>Fast-food</b><span>Burgers, tacos, combos</span><i>à compléter</i></div>
+        <div class="cat"><b>Pâtisserie &amp; boulangerie</b><span>Gâteaux, pains, viennoiseries</span><i>à compléter</i></div>
+        <div class="cat"><b>Glacier</b><span>Parfums et coupes</span><i>à compléter</i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="ct" id="contact">
+    <div class="wrap ct-grid">
+      <div class="ct-info">
+        <span class="sec-tag">Commander</span>
+        <h2>Une commande, une table, un gâteau.</h2>
+        <p>Le client choisit son besoin et sa date : sa demande part directement sur votre WhatsApp. Vous confirmez et vous préparez.</p>
+        <div class="ct-lines">
+          <div class="cl">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4z"/></svg></span>
+            <div><small>WhatsApp</small><a href="https://wa.me/22605013863" target="_blank" rel="noopener">+226 05 01 38 63</a></div>
+          </div>
+          <div class="cl">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+            <div><small>Adresse</small>Liza Mall, 5e étage — Koulouba, Ouagadougou — <a href="https://www.google.com/maps/search/?api=1&query=Liza+Food+Liza+Mall+Koulouba+Ouagadougou" target="_blank" rel="noopener">voir sur la carte</a></div>
+          </div>
+          <div class="cl">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.6V14h2.7v8z"/></svg></span>
+            <div><small>Facebook</small><a href="https://www.facebook.com/Lizafoodouaga/" target="_blank" rel="noopener">LIZA FOOD — 12 400+ abonnés</a></div>
+          </div>
+          <div class="cl">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
+            <div><small>TripAdvisor</small>Noté 5,0 / 5 par les internautes</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="card" id="lz-form" novalidate>
+        <h3>Votre demande</h3>
+        <p class="hint">La demande part sur le WhatsApp de Liza Food, prête à envoyer.</p>
+        <div class="f-row">
+          <div class="f"><label for="l-nom">Votre nom</label><input id="l-nom" type="text" placeholder="Ex. Awa Ouédraogo" autocomplete="name" required></div>
+          <div class="f"><label for="l-tel">Votre téléphone</label><input id="l-tel" type="tel" placeholder="Ex. 70 00 00 00" autocomplete="tel" required></div>
+        </div>
+        <div class="f-row">
+          <div class="f"><label for="l-type">Votre demande</label><select id="l-type"><option>Commander un plat (fast-food / restaurant)</option><option>Commander un gâteau / pâtisserie</option><option>Glace / dessert</option><option>Réserver une table</option><option>Événement / commande groupée</option></select></div>
+          <div class="f"><label for="l-date">Pour quand ?</label><input id="l-date" type="date"></div>
+        </div>
+        <div class="f"><label for="l-msg">Votre message</label><textarea id="l-msg" placeholder="Ex. 2 menus burger, un gâteau pour 10 personnes samedi…"></textarea></div>
+        <button class="btn btn-wa" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4z"/></svg>
+          Envoyer ma demande sur WhatsApp
+        </button>
+        <p class="note" id="lz-note">La demande part sur le WhatsApp de Liza Food. Aucun paiement n'est demandé sur le site.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <b style="font-family:var(--fh);font-size:19px;color:#FFF6EC">Liza Food</b>
+        <p style="margin-top:8px;max-width:360px">Restaurant · Fast-food · Pâtisserie · Boulangerie · Glacier — Liza Mall, 5e étage, Koulouba, Ouagadougou.</p>
+      </div>
+      <div>
+        <b style="color:#FFF6EC">Contact</b><br>
+        <a href="https://wa.me/22605013863" target="_blank" rel="noopener">WhatsApp : 05 01 38 63</a><br>
+        <a href="https://www.facebook.com/Lizafoodouaga/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="ft-b">
+      <span>Proposition de site — maquette non officielle réalisée pour Liza Food. Carte et photos à compléter par l'établissement.</span>
+      <span>Maquette offerte par <a href="../../index.html">Velpera</a> · WhatsApp +226 46 87 24 00</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/22605013863?text=Bonjour%20Liza%20Food%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener" aria-label="Écrire à Liza Food sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 110 16 8 8 0 01-4.1-1.1l-.4-.3-2.9.8.8-2.8-.3-.4A8 8 0 0112 4z"/></svg>
+</a>
+
+<script>
+(function(){
+  "use strict";
+  var WA="22605013863";
+  var f=document.getElementById("lz-form"), note=document.getElementById("lz-note");
+  var d=document.getElementById("l-date");
+  function iso(x){return x.toISOString().slice(0,10);}
+  var today=new Date(); d.min=iso(today);
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var nom=document.getElementById("l-nom").value.trim(), tel=document.getElementById("l-tel").value.trim();
+    if(!nom||!tel){ note.textContent="Merci d'indiquer votre nom et votre téléphone."; note.className="note err"; return; }
+    var lines=["Bonjour Liza Food, je vous contacte depuis votre site.",
+      "Nom : "+nom,"Téléphone : "+tel,
+      "Demande : "+document.getElementById("l-type").value];
+    if(d.value){ var df=new Date(d.value+"T00:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}); lines.push("Pour le : "+df); }
+    var m=document.getElementById("l-msg").value.trim(); if(m) lines.push("Message : "+m);
+    lines.push("","Merci de me confirmer la disponibilité et le prix.");
+    note.className="note"; note.textContent="WhatsApp s'ouvre avec votre demande prête à envoyer.";
+    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+  });
+})();
+</script>
+</body>
+</html>
